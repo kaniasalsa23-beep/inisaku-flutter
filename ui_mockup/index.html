@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ini Saku — UI/UX Design Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --canvas-bg: #090A0C;
+      --dark-bg: #111315;
+      --dark-card: #1C1F24;
+      --dark-border: #2A2E37;
+      --dark-text: #F8FAFC;
+      --dark-sub: #94A3B8;
+      --light-bg: #F3F5F7;
+      --light-card: #FFFFFF;
+      --light-border: #E2E8F0;
+      --light-text: #0F172A;
+      --light-sub: #64748B;
+      --lime: #A3E635;
+      --dollar-deep: #4D7C0F;
+      --gold-bullion: #FACC15;
+      --gold-rich: #CA8A04;
+      --red: #EF4444;
+      --r-frame: 32px;
+      --r-hero: 20px;
+      --r-card: 16px;
+      --r-ctrl: 12px;
+      --r-pill: 999px;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--canvas-bg);
+      color: var(--dark-text);
+      padding: 64px;
+      min-width: max-content;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .showcase-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px;
+      margin-bottom: 48px;
+      background: linear-gradient(135deg, #16191E 0%, #111315 100%);
+      border: 1px solid var(--dark-border);
+      border-radius: 24px;
+      gap: 32px;
+    }
+
+    .banner-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--dark-text);
+      margin-bottom: 6px;
+    }
+
+    .banner-sub {
+      font-size: 14px;
+      color: var(--dark-sub);
+      font-weight: 500;
+    }
+
+    .banner-badge {
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.4);
+      color: var(--lime);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .artboard-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    .artboard-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .artboard-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark-sub);
+      letter-spacing: 0.02em;
+      padding-left: 4px;
+    }
+
+    .frame {
+      overflow: hidden;
+      border-radius: var(--r-frame);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .frame-ds {
+      width: 420px;
+      height: 844px;
+      padding: 24px;
+    }
+
+    .frame-mobile {
+      width: 390px;
+      height: 844px;
+    }
+
+    .frame-tablet {
+      width: 1024px;
+      height: 768px;
+      flex-direction: row;
+    }
+
+    .theme-dark {
+      background: var(--dark-bg);
+      color: var(--dark-text);
+      border: 1px solid var(--dark-border);
+      --bg: var(--dark-bg);
+      --card: var(--dark-card);
+      --border: var(--dark-border);
+      --text: var(--dark-text);
+      --sub: var(--dark-sub);
+      --income: var(--lime);
+      --gold: var(--gold-bullion);
+    }
+
+    .theme-light {
+      background: var(--light-bg);
+      color: var(--light-text);
+      border: 1px solid var(--light-border);
+      --bg: var(--light-bg);
+      --card: var(--light-card);
+      --border: var(--light-border);
+      --text: var(--light-text);
+      --sub: var(--light-sub);
+      --income: var(--dollar-deep);
+      --gold: var(--gold-rich);
+    }
+
+    .t-balance {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .t-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .t-body {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .t-caption {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--sub);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .screen-body {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wallet-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+    }
+
+    .wallet-badge-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold-bullion);
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.18), rgba(250, 204, 21, 0.04));
+      color: var(--gold-bullion);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-ctrl);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 14px;
+    }
+
+    .hero-card {
+      border-radius: var(--r-hero);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-dark {
+      background: linear-gradient(135deg, #2D2510 0%, #1C1F24 68%);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+    }
+
+    .hero-light {
+      background: linear-gradient(135deg, #FEF08A 0%, #FFFBEB 75%);
+      border: 1px solid rgba(202, 138, 4, 0.35);
+    }
+
+    .hero-pill {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-dark .hero-pill {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold-bullion);
+    }
+
+    .hero-light .hero-pill {
+      background: rgba(202, 138, 4, 0.14);
+      color: var(--gold-rich);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-income {
+      color: var(--income);
+    }
+
+    .c-expense {
+      color: var(--red);
+    }
+
+    .c-gold {
+      color: var(--gold);
+    }
+
+    .kurs-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kurs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kurs-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kurs-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .kurs-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tx-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tx-ico-in {
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--income);
+    }
+
+    .theme-light .tx-ico-in {
+      background: rgba(77, 124, 15, 0.12);
+    }
+
+    .tx-ico-out {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--red);
+    }
+
+    .tx-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .tx-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .tx-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-act {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-act-del {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--red);
+    }
+
+    .bottom-nav {
+      margin-top: auto;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sub);
+      padding: 6px 4px;
+      border-radius: 12px;
+    }
+
+    .nav-item.active {
+      background: var(--lime);
+      color: #111315;
+      font-weight: 700;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .input-box {
+      height: 46px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .input-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-placeholder {
+      color: var(--sub);
+    }
+
+    .input-amount {
+      height: 60px;
+      background: var(--card);
+      border: 1.5px solid var(--lime);
+      border-radius: var(--r-card);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .textarea-box {
+      height: 76px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .btn-primary {
+      height: 48px;
+      background: var(--lime);
+      color: #111315;
+      border-radius: var(--r-ctrl);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      height: 46px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--red);
+      border-radius: var(--r-ctrl);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .pill.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #111315;
+      font-weight: 700;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+    }
+
+    .seg-item {
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .seg-item.active-expense {
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .swatch-color {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .swatch-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .swatch-hex {
+      font-size: 10px;
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ds-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ds-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-bullion);
+    }
+
+    .typo-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-center {
+      flex: 1;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .auth-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .auth-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .link-lime {
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .rail {
+      width: 220px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rail-item {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-ctrl);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .rail-item.active {
+      background: var(--lime);
+      color: #111315;
+      font-weight: 700;
+    }
+
+    .tablet-main {
+      flex: 1;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold-bullion);
+      border-radius: var(--r-hero);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar-gold {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(250, 204, 21, 0.05));
+      border: 1.5px solid var(--gold-bullion);
+      color: var(--gold-bullion);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-ctrl);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .setting-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .switch-track {
+      width: 48px;
+      height: 28px;
+      border-radius: var(--r-pill);
+      background: var(--lime);
+      padding: 3px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .switch-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111315;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="showcase-banner">
+    <div>
+      <h1 class="banner-title">Ini Saku — UI/UX Design</h1>
+      <p class="banner-sub">Personal Finance Tracker • Dark &amp; Light Theme • Mobile &amp; Tablet Responsive</p>
+    </div>
+    <div class="banner-badge">Flutter Modul 10</div>
+  </header>
+
+  <main class="artboard-row">
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">00-Design-System • 420×844</div>
+      <div class="frame frame-ds theme-dark" style="gap: 18px;">
+        <div class="app-header">
+          <div class="brand-inline">
+            <div class="wallet-badge"><i data-lucide="palette" width="18" height="18"></i></div>
+            <div>
+              <div class="t-title">Design System</div>
+              <div class="t-caption">High-Contrast Neo-Fintech</div>
+            </div>
+          </div>
+          <span class="pill active">v1.0</span>
+        </div>
+
+        <div class="ds-section">
+          <div class="ds-label">Color Palette</div>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#111315;"></div>
+              <div class="swatch-name">Bg Dark</div>
+              <div class="swatch-hex">#111315</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#1C1F24;"></div>
+              <div class="swatch-name">Card Dark</div>
+              <div class="swatch-hex">#1C1F24</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#F3F5F7; border-color:#CBD5E1;"></div>
+              <div class="swatch-name">Light Mode</div>
+              <div class="swatch-hex">#F3F5F7</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#A3E635;"></div>
+              <div class="swatch-name">Dollar Lime</div>
+              <div class="swatch-hex">#A3E635</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#FACC15;"></div>
+              <div class="swatch-name">Bullion Gold</div>
+              <div class="swatch-hex">#FACC15</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#EF4444;"></div>
+              <div class="swatch-name">Expense Red</div>
+              <div class="swatch-hex">#EF4444</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-section">
+          <div class="ds-label">Typography • Plus Jakarta Sans</div>
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="typo-row">
+              <span class="t-balance">Rp 12.450.000</span>
+              <span class="t-caption">28px Bold</span>
+            </div>
+            <div class="typo-row">
+              <span class="t-title">Judul Halaman</span>
+              <span class="t-caption">18px Bold</span>
+            </div>
+            <div class="typo-row">
+              <span class="t-body">Isi transaksi &amp; label form</span>
+              <span class="t-caption">14px Regular</span>
+            </div>
+            <div class="typo-row" style="border-bottom:none; padding-bottom:0;">
+              <span class="t-caption">Caption metadata • 22 Des</span>
+              <span class="t-caption">12px Medium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-section">
+          <div class="ds-label">Components &amp; Radius</div>
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="btn-primary">Primary Button (#A3E635)</div>
+            <div class="input-box">
+              <div class="input-left">
+                <i data-lucide="search" width="16" height="16" style="color:var(--sub);"></i>
+                <span class="input-placeholder">Input Field (Radius 12px)</span>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="pill active">Pill Active</span>
+              <span class="pill">Pill Default</span>
+              <span class="pill" style="color:var(--red); border-color:rgba(239,68,68,0.4);">Danger</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">01-Login • 390×844</div>
+      <div class="frame frame-mobile theme-dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="auth-center">
+          <div class="auth-hero">
+            <div class="wallet-badge-lg"><i data-lucide="wallet" width="32" height="32"></i></div>
+            <div class="t-balance" style="font-size:26px;">Ini Saku</div>
+            <div class="t-caption" style="font-size:13px;">Catat arus kas harian dengan cepat &amp; rapi</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="field-group">
+              <label class="field-label">Email</label>
+              <div class="input-box">
+                <div class="input-left">
+                  <i data-lucide="mail" width="16" height="16" style="color:var(--sub);"></i>
+                  <span>kania@inisaku.id</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Password</label>
+              <div class="input-box">
+                <div class="input-left">
+                  <i data-lucide="lock" width="16" height="16" style="color:var(--sub);"></i>
+                  <span>••••••••••</span>
+                </div>
+                <i data-lucide="eye-off" width="16" height="16" style="color:var(--sub);"></i>
+              </div>
+            </div>
+            <div class="btn-primary" style="margin-top:6px;">
+              <span>Masuk</span>
+              <i data-lucide="arrow-right" width="16" height="16"></i>
+            </div>
+          </div>
+
+          <div class="auth-footer">
+            Belum punya akun? <span class="link-lime">Daftar Sekarang</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">02-Register • 390×844</div>
+      <div class="frame frame-mobile theme-dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="auth-center" style="justify-content:flex-start; padding-top:24px;">
+          <div class="app-header">
+            <div class="icon-btn"><i data-lucide="chevron-left" width="18" height="18"></i></div>
+            <span class="t-caption">Registrasi Akun</span>
+            <div style="width:38px;"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <div class="t-title" style="font-size:22px;">Buat Akun Baru</div>
+            <div class="t-caption" style="font-size:13px;">Mulai kelola pemasukan dan pengeluaranmu di Ini Saku.</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="field-group">
+              <label class="field-label">Nama Lengkap</label>
+              <div class="input-box">
+                <div class="input-left">
+                  <i data-lucide="user" width="16" height="16" style="color:var(--sub);"></i>
+                  <span>Kania Salsabila</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Email</label>
+              <div class="input-box">
+                <div class="input-left">
+                  <i data-lucide="mail" width="16" height="16" style="color:var(--sub);"></i>
+                  <span>kania@inisaku.id</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Password</label>
+              <div class="input-box">
+                <div class="input-left">
+                  <i data-lucide="lock" width="16" height="16" style="color:var(--sub);"></i>
+                  <span class="input-placeholder">Minimal 8 karakter</span>
+                </div>
+                <i data-lucide="eye" width="16" height="16" style="color:var(--sub);"></i>
+              </div>
+            </div>
+            <div class="btn-primary" style="margin-top:8px;">
+              <span>Daftar</span>
+              <i data-lucide="check" width="16" height="16"></i>
+            </div>
+          </div>
+
+          <div class="auth-footer" style="margin-top:auto;">
+            Sudah punya akun? <span class="link-lime">Masuk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">03-Dashboard-Dark • 390×844</div>
+      <div class="frame frame-mobile theme-dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="app-header">
+            <div class="brand-inline">
+              <div class="wallet-badge"><i data-lucide="wallet" width="18" height="18"></i></div>
+              <div>
+                <div class="t-title">Ini Saku</div>
+                <div class="t-caption">Halo, Kania</div>
+              </div>
+            </div>
+            <div class="icon-btn"><i data-lucide="sun" width="18" height="18" style="color:var(--gold-bullion);"></i></div>
+          </div>
+
+          <div class="hero-card hero-dark">
+            <div class="hero-pill"><i data-lucide="shield-check" width="12" height="12"></i>Total Saldo</div>
+            <div class="t-balance" style="color:var(--dark-text);">Rp 12.450.000</div>
+            <div class="t-caption">Update terakhir • Hari ini, 09:40</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-card">
+              <div class="stat-head">
+                <i data-lucide="arrow-down-left" width="14" height="14" class="c-income"></i>
+                <span>Pemasukan</span>
+              </div>
+              <div class="stat-val c-income">+Rp 4.500.000</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-head">
+                <i data-lucide="arrow-up-right" width="14" height="14" class="c-expense"></i>
+                <span>Pengeluaran</span>
+              </div>
+              <div class="stat-val c-expense">-Rp 1.850.000</div>
+            </div>
+          </div>
+
+          <div class="kurs-box">
+            <div class="kurs-head">
+              <div class="t-body" style="font-weight:700;">Kurs Mata Uang (API)</div>
+              <span class="t-caption c-gold">Live IDR</span>
+            </div>
+            <div class="grid-3">
+              <div class="kurs-item">
+                <span class="kurs-code">USD</span>
+                <span class="kurs-val">Rp 16.250</span>
+              </div>
+              <div class="kurs-item">
+                <span class="kurs-code">SGD</span>
+                <span class="kurs-val">Rp 12.100</span>
+              </div>
+              <div class="kurs-item">
+                <span class="kurs-code">EUR</span>
+                <span class="kurs-val">Rp 17.600</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div class="t-body" style="font-weight:700;">Transaksi Terakhir</div>
+            <span class="t-caption" style="color:var(--lime);">Lihat Semua</span>
+          </div>
+
+          <div class="tx-list">
+            <div class="tx-item">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-in"><i data-lucide="briefcase" width="18" height="18"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Gaji Bulanan</div>
+                  <div class="t-caption">Gaji • 22 Des</div>
+                </div>
+              </div>
+              <div class="tx-amount c-income">+Rp 4.500.000</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-out"><i data-lucide="utensils" width="18" height="18"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Makan Siang Kantor</div>
+                  <div class="t-caption">Makanan • 22 Des</div>
+                </div>
+              </div>
+              <div class="tx-amount c-expense">-Rp 150.000</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item active"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
+          <div class="nav-item"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
+          <div class="nav-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
+          <div class="nav-item"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">04-Dashboard-Light • 390×844</div>
+      <div class="frame frame-mobile theme-light">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="app-header">
+            <div class="brand-inline">
+              <div class="wallet-badge" style="background:rgba(202,138,4,0.12);"><i data-lucide="wallet" width="18" height="18"></i></div>
+              <div>
+                <div class="t-title">Ini Saku</div>
+                <div class="t-caption">Halo, Kania</div>
+              </div>
+            </div>
+            <div class="icon-btn"><i data-lucide="moon" width="18" height="18" style="color:var(--light-text);"></i></div>
+          </div>
+
+          <div class="hero-card hero-light">
+            <div class="hero-pill"><i data-lucide="shield-check" width="12" height="12"></i>Total Saldo</div>
+            <div class="t-balance" style="color:var(--light-text);">Rp 12.450.000</div>
+            <div class="t-caption" style="color:#713F12;">Update terakhir • Hari ini, 09:40</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-card">
+              <div class="stat-head">
+                <i data-lucide="arrow-down-left" width="14" height="14" class="c-income"></i>
+                <span>Pemasukan</span>
+              </div>
+              <div class="stat-val c-income">+Rp 4.500.000</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-head">
+                <i data-lucide="arrow-up-right" width="14" height="14" class="c-expense"></i>
+                <span>Pengeluaran</span>
+              </div>
+              <div class="stat-val c-expense">-Rp 1.850.000</div>
+            </div>
+          </div>
+
+          <div class="kurs-box">
+            <div class="kurs-head">
+              <div class="t-body" style="font-weight:700;">Kurs Mata Uang (API)</div>
+              <span class="t-caption c-gold">Live IDR</span>
+            </div>
+            <div class="grid-3">
+              <div class="kurs-item">
+                <span class="kurs-code">USD</span>
+                <span class="kurs-val">Rp 16.250</span>
+              </div>
+              <div class="kurs-item">
+                <span class="kurs-code">SGD</span>
+                <span class="kurs-val">Rp 12.100</span>
+              </div>
+              <div class="kurs-item">
+                <span class="kurs-code">EUR</span>
+                <span class="kurs-val">Rp 17.600</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div class="t-body" style="font-weight:700;">Transaksi Terakhir</div>
+            <span class="t-caption" style="color:var(--dollar-deep); font-weight:700;">Lihat Semua</span>
+          </div>
+
+          <div class="tx-list">
+            <div class="tx-item">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-in"><i data-lucide="briefcase" width="18" height="18"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Gaji Bulanan</div>
+                  <div class="t-caption">Gaji • 22 Des</div>
+                </div>
+              </div>
+              <div class="tx-amount c-income">+Rp 4.500.000</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-out"><i data-lucide="utensils" width="18" height="18"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Makan Siang Kantor</div>
+                  <div class="t-caption">Makanan • 22 Des</div>
+                </div>
+              </div>
+              <div class="tx-amount c-expense">-Rp 150.000</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item active"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
+          <div class="nav-item"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
+          <div class="nav-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
+          <div class="nav-item"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">05-Riwayat • 390×844</div>
+      <div class="frame frame-mobile theme-dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="screen-body" style="gap:14px;">
+          <div class="app-header">
+            <div class="t-title">Riwayat Transaksi</div>
+            <div class="icon-btn"><i data-lucide="sliders-horizontal" width="16" height="16"></i></div>
+          </div>
+
+          <div class="input-box" style="height:44px;">
+            <div class="input-left">
+              <i data-lucide="search" width="16" height="16" style="color:var(--sub);"></i>
+              <span class="input-placeholder">Cari judul transaksi...</span>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill active">Semua</span>
+            <span class="pill">Pemasukan</span>
+            <span class="pill">Pengeluaran</span>
+          </div>
+
+          <div class="tx-list" style="gap:9px;">
+            <div class="tx-item" style="padding:10px 12px;">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-in"><i data-lucide="briefcase" width="16" height="16"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Gaji Bulanan</div>
+                  <div class="t-caption">22 Des 2026</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount c-income" style="font-size:13px;">+Rp 4.500.000</div>
+                <div class="tx-actions">
+                  <div class="mini-act"><i data-lucide="pencil" width="12" height="12"></i></div>
+                  <div class="mini-act mini-act-del"><i data-lucide="trash-2" width="12" height="12"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tx-item" style="padding:10px 12px;">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-out"><i data-lucide="utensils" width="16" height="16"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Makan Siang</div>
+                  <div class="t-caption">22 Des 2026</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount c-expense" style="font-size:13px;">-Rp 150.000</div>
+                <div class="tx-actions">
+                  <div class="mini-act"><i data-lucide="pencil" width="12" height="12"></i></div>
+                  <div class="mini-act mini-act-del"><i data-lucide="trash-2" width="12" height="12"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tx-item" style="padding:10px 12px;">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-out"><i data-lucide="car" width="16" height="16"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Transportasi</div>
+                  <div class="t-caption">21 Des 2026</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount c-expense" style="font-size:13px;">-Rp 85.000</div>
+                <div class="tx-actions">
+                  <div class="mini-act"><i data-lucide="pencil" width="12" height="12"></i></div>
+                  <div class="mini-act mini-act-del"><i data-lucide="trash-2" width="12" height="12"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tx-item" style="padding:10px 12px;">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-out"><i data-lucide="zap" width="16" height="16"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Tagihan Listrik</div>
+                  <div class="t-caption">20 Des 2026</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount c-expense" style="font-size:13px;">-Rp 420.000</div>
+                <div class="tx-actions">
+                  <div class="mini-act"><i data-lucide="pencil" width="12" height="12"></i></div>
+                  <div class="mini-act mini-act-del"><i data-lucide="trash-2" width="12" height="12"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tx-item" style="padding:10px 12px;">
+              <div class="tx-left">
+                <div class="tx-ico tx-ico-in"><i data-lucide="sparkles" width="16" height="16"></i></div>
+                <div class="tx-meta">
+                  <div class="tx-name">Freelance UI</div>
+                  <div class="t-caption">19 Des 2026</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount c-income" style="font-size:13px;">+Rp 1.250.000</div>
+                <div class="tx-actions">
+                  <div class="mini-act"><i data-lucide="pencil" width="12" height="12"></i></div>
+                  <div class="mini-act mini-act-del"><i data-lucide="trash-2" width="12" height="12"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
+          <div class="nav-item active"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
+          <div class="nav-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
+          <div class="nav-item"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">06-Form-Transaksi • 390×844</div>
+      <div class="frame frame-mobile theme-dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="wifi" width="14" height="14"></i>
+            <i data-lucide="battery-full" width="14" height="14"></i>
+          </div>
+        </div>
+        <div class="screen-body" style="gap:15px;">
+          <div class="app-header">
+            <div class="icon-btn"><i data-lucide="arrow-left" width="18" height="18"></i></div>
+            <div class="t-title">Tambah Transaksi</div>
+            <div style="width:38px;"></div>
+          </div>
+
+          <div class="segmented">
+            <div class="seg-item active-expense">Pengeluaran</div>
+            <div class="seg-item">Pemasukan</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Nominal</label>
+            <div class="input-amount">
+              <span class="t-balance" style="font-size:24px;">Rp 150.000</span>
+              <span class="t-caption" style="color:var(--lime);">IDR</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Judul Transaksi</label>
+            <div class="input-box">
+              <span>Makan Siang Kantor</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Kategori</label>
+            <div class="pill-row">
+              <span class="pill active">Makanan</span>
+              <span class="pill">Transport</span>
+              <span class="pill">Tagihan</span>
+              <span class="pill">Gaji</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Tanggal</label>
+            <div class="input-box">
+              <div class="input-left">
+                <i data-lucide="calendar" width="16" height="16" style="color:var(--sub);"></i>
+                <span>22 Desember 2026</span>
+              </div>
+              <i data-lucide="chevron-down" width="16" height="16" style="color:var(--sub);"></i>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Catatan (Opsional)</label>
+            <div class="textarea-box">Makan siang bersama tim proyek modul 10.</div>
+          </div>
+
+          <div class="btn-primary" style="margin-top:auto;">
+            <i data-lucide="save" width="16" height="16"></i>
+            <span>Simpan Transaksi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard-wrap">
+      <div class="artboard-label">07-Profile-Tablet • 1024×768</div>
+      <div class="frame frame-tablet theme-dark">
+        <aside class="rail">
+          <div class="brand-inline">
+            <div class="wallet-badge"><i data-lucide="wallet" width="18" height="18"></i></div>
+            <div>
+              <div class="t-title">Ini Saku</div>
+              <div class="t-caption">Tablet View</div>
+            </div>
+          </div>
+
+          <nav class="rail-nav">
+            <div class="rail-item"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
+            <div class="rail-item"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
+            <div class="rail-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
+            <div class="rail-item active"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
+          </nav>
+
+          <div class="card" style="margin-top:auto; padding:12px;">
+            <div class="t-caption">Status Sinkronisasi</div>
+            <div class="t-body c-income" style="font-weight:700; margin-top:2px;">Online • Lokal &amp; API</div>
+          </div>
+        </aside>
+
+        <div class="tablet-main">
+          <div class="app-header">
+            <div>
+              <div class="t-title" style="font-size:22px;">Profil &amp; Pengaturan</div>
+              <div class="t-caption">Informasi pembuat aplikasi &amp; preferensi tampilan</div>
+            </div>
+            <span class="hero-pill" style="background:rgba(250,204,21,0.14); color:var(--gold-bullion);">Responsive Breakpoint ≥ 768px</span>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="avatar-gold">KS</div>
+              <div>
+                <div class="t-caption c-gold" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Profil Pembuat</div>
+                <div class="t-title" style="font-size:20px; margin-top:2px;">Kania Salsabila</div>
+                <div class="t-caption">Pengembang Aplikasi Keuangan Ini Saku</div>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <span class="t-caption">Nama Lengkap</span>
+                <span class="t-body" style="font-weight:700;">Kania Salsabila</span>
+              </div>
+              <div class="info-box">
+                <span class="t-caption">NIM</span>
+                <span class="t-body num" style="font-weight:700;">231011400001</span>
+              </div>
+              <div class="info-box">
+                <span class="t-caption">Kelas</span>
+                <span class="t-body" style="font-weight:700;">05TPLP001</span>
+              </div>
+              <div class="info-box">
+                <span class="t-caption">Program Studi</span>
+                <span class="t-body" style="font-weight:700;">Teknik Informatika</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="brand-inline">
+              <div class="icon-btn"><i data-lucide="moon" width="18" height="18" style="color:var(--gold-bullion);"></i></div>
+              <div>
+                <div class="t-body" style="font-weight:700;">Mode Malam (Dark Theme)</div>
+                <div class="t-caption">Gunakan palet kontras tinggi #111315 untuk kenyamanan mata</div>
+              </div>
+            </div>
+            <div class="switch-track"><div class="switch-thumb"></div></div>
+          </div>
+
+          <div class="btn-danger" style="margin-top:auto;">
+            <i data-lucide="log-out" width="16" height="16"></i>
+            <span>Logout dari Akun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
