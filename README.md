@@ -47,7 +47,7 @@ Aplikasi menyiapkan satu akun awal di `StorageService` agar alur pencatatan keua
 | :--- | :--- | :--- |
 | **Nama** | `defaultUserName` | `Kania Salsabila` |
 | **Email** | `defaultUserEmail` | `kania@inisaku.id` |
-| **Password** | `defaultUserPassword` | `password123` |
+| **Password** | `defaultUserPassword` | `Password123` |
 
 ### Seeding Idempoten (`!prefs.containsKey(...)`)
 
