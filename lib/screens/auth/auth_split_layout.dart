@@ -23,13 +23,21 @@ class AuthSplitLayout extends StatelessWidget {
   final String description;
   final List<AuthFeatureItem> features;
   final Widget formCard;
+  final IconData? eyebrowIcon;
+  final String? eyebrowText;
+  final Widget? bottomWidget;
+  final double formCardPadding;
 
   const AuthSplitLayout({
     super.key,
     required this.headline,
     required this.description,
-    required this.features,
+    this.features = const [],
     required this.formCard,
+    this.eyebrowIcon,
+    this.eyebrowText,
+    this.bottomWidget,
+    this.formCardPadding = 30,
   });
 
   @override
@@ -125,17 +133,40 @@ class AuthSplitLayout extends StatelessWidget {
                     ),
                     const SizedBox(height: 32),
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 480),
+                      constraints: const BoxConstraints(maxWidth: 500),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (eyebrowText != null) ...[
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (eyebrowIcon != null) ...[
+                                  Icon(eyebrowIcon, size: 14, color: c.gold),
+                                  const SizedBox(width: 7),
+                                ],
+                                Text(
+                                  eyebrowText!,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.9,
+                                    color: c.gold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                          ],
                           Text(
                             headline,
                             style: TextStyle(
-                              fontSize: isCompactDesktop ? 28 : 34,
-                              fontWeight: FontWeight.w700,
-                              height: 1.18,
-                              letterSpacing: -0.5,
+                              fontSize: isCompactDesktop
+                                  ? 28
+                                  : (eyebrowText != null ? 38 : 34),
+                              fontWeight: FontWeight.w800,
+                              height: eyebrowText != null ? 1.15 : 1.2,
+                              letterSpacing: -0.6,
                               color: c.text,
                             ),
                           ),
@@ -143,9 +174,9 @@ class AuthSplitLayout extends StatelessWidget {
                           Text(
                             description,
                             style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              height: 1.5,
+                              fontSize: eyebrowText != null ? 14 : 13.5,
+                              fontWeight: FontWeight.w400,
+                              height: 1.55,
                               color: c.sub,
                             ),
                           ),
@@ -153,15 +184,16 @@ class AuthSplitLayout extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 32),
-                    Column(
-                      children: [
-                        for (int i = 0; i < features.length; i++) ...[
-                          _FeatureTile(item: features[i]),
-                          if (i < features.length - 1)
-                            const SizedBox(height: 14),
-                        ],
-                      ],
-                    ),
+                    bottomWidget ??
+                        Column(
+                          children: [
+                            for (int i = 0; i < features.length; i++) ...[
+                              _FeatureTile(item: features[i]),
+                              if (i < features.length - 1)
+                                const SizedBox(height: 12),
+                            ],
+                          ],
+                        ),
                   ],
                 ),
               ),
@@ -179,7 +211,9 @@ class AuthSplitLayout extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
                   child: Container(
-                    padding: EdgeInsets.all(isCompactDesktop ? 24 : 32),
+                    padding: EdgeInsets.all(
+                      isCompactDesktop ? 24 : formCardPadding,
+                    ),
                     decoration: BoxDecoration(
                       color: c.card,
                       borderRadius: BorderRadius.circular(24),

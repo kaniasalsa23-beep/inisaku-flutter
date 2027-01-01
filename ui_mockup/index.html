@@ -1163,6 +1163,1953 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
+
+    /* ============================================================
+       Auth & Pemulihan Akun Mobile (Pixel-Accurate Spec)
+       ============================================================ */
+    .frame-auth {
+      width: 390px;
+      height: 844px;
+      border-radius: 32px;
+      background: #111315;
+      border: 1px solid #2A2E37;
+      color: #F8FAFC;
+      --bg: #111315;
+      --input-bg: #16191D;
+      --card: #1C1F24;
+      --border: #2A2E37;
+      --text: #F8FAFC;
+      --sub: #94A3B8;
+      --lime: #A3E635;
+      --lime-done: rgba(163, 230, 53, 0.45);
+      --gold: #FACC15;
+      --gold-bg: rgba(250, 204, 21, 0.08);
+      --gold-border: rgba(250, 204, 21, 0.35);
+    }
+
+    .frame-auth .status-bar {
+      padding: 10px 22px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .frame-auth .status-icons {
+      gap: 6px;
+      color: #F8FAFC;
+    }
+
+    /* --- 01-Login-Mobile --- */
+    .login-body {
+      flex: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .login-wallet-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(250, 204, 21, 0.04));
+      border: 1.5px solid #FACC15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      flex-shrink: 0;
+    }
+
+    .login-title {
+      margin-top: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .login-subtitle {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #94A3B8;
+    }
+
+    .login-form {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .login-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #94A3B8;
+    }
+
+    .login-label-captcha {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #F8FAFC;
+    }
+
+    .login-input {
+      height: 46px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: #F8FAFC;
+    }
+
+    .login-input-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .login-input-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: #F8FAFC;
+    }
+
+    .login-input-dots {
+      font-size: 14px;
+      font-weight: 500;
+      color: #F8FAFC;
+      letter-spacing: 2px;
+    }
+
+    .login-placeholder {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #94A3B8;
+    }
+
+    .login-forgot-link {
+      margin-top: 2px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #A3E635;
+      line-height: 1.3;
+    }
+
+    .captcha-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .captcha-code-box {
+      flex: 1;
+      height: 46px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+    }
+
+    .captcha-refresh-btn {
+      width: 46px;
+      height: 46px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .captcha-input-wrap {
+      margin-top: 2px;
+    }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94A3B8;
+    }
+
+    .auth-cta {
+      width: 100%;
+      height: 48px;
+      background: #A3E635;
+      color: #111315;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .login-footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #94A3B8;
+    }
+
+    .login-footer-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #A3E635;
+    }
+
+    /* --- Pemulihan Akun (Steps 1, 2, 3) --- */
+    .recovery-body {
+      flex: 1;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .recovery-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .recovery-back-btn {
+      width: 40px;
+      height: 40px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F8FAFC;
+      flex-shrink: 0;
+    }
+
+    .recovery-header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .recovery-stepper {
+      margin-top: 22px;
+    }
+
+    .stepper-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FACC15;
+    }
+
+    .stepper-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .stepper-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: #2A2E37;
+    }
+
+    .stepper-seg.active {
+      background: #A3E635;
+    }
+
+    .stepper-seg.done {
+      background: rgba(163, 230, 53, 0.45);
+    }
+
+    .recovery-intro {
+      margin-top: 20px;
+    }
+
+    .recovery-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+    }
+
+    .recovery-title {
+      margin-top: 14px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .recovery-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #94A3B8;
+    }
+
+    .recovery-form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recovery-form-gap {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recovery-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #F8FAFC;
+    }
+
+    .recovery-input {
+      margin-top: 8px;
+      height: 48px;
+      background: #16191D;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recovery-phone-input {
+      margin-top: 8px;
+      height: 48px;
+      background: #16191D;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .phone-cc {
+      margin-left: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .phone-divider {
+      width: 1px;
+      height: 20px;
+      background: #2A2E37;
+      margin: 0 10px;
+      flex-shrink: 0;
+    }
+
+    .phone-number {
+      font-size: 14px;
+      font-weight: 400;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recovery-banner {
+      margin-top: 12px;
+      height: 44px;
+      background: rgba(250, 204, 21, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.30);
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #F8FAFC;
+    }
+
+    .otp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .otp-box {
+      height: 54px;
+      border-radius: 12px;
+      background: #16191D;
+      border: 1px solid #2A2E37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .otp-box.active {
+      border: 1.5px solid #A3E635;
+    }
+
+    .otp-cursor {
+      width: 2px;
+      height: 20px;
+      border-radius: 2px;
+      background: #A3E635;
+    }
+
+    .otp-dot {
+      color: #64748B;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .otp-meta-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .otp-timer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .otp-change-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #A3E635;
+    }
+
+    .pw-rules-card {
+      margin-top: 2px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pw-rules-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .pw-rule-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #94A3B8;
+    }
+
+    /* ============================================================
+       08-Profile-Mobile (390×1333 Pixel-Accurate Spec)
+       ============================================================ */
+    .frame-profile-mobile {
+      width: 390px;
+      height: 1333px;
+      border-radius: 32px;
+      background: #111315;
+      border: 1px solid #2A2E37;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      color: #F8FAFC;
+      --bg: #111315;
+      --card: #1C1F24;
+      --inner: #14171B;
+      --border: #2A2E37;
+      --divider: #262A32;
+      --text: #F8FAFC;
+      --sub: #94A3B8;
+      --muted: #64748B;
+      --lime: #A3E635;
+      --gold: #FACC15;
+      --red: #EF4444;
+    }
+
+    .pm-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 22px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      flex-shrink: 0;
+    }
+
+    .pm-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #F8FAFC;
+    }
+
+    .pm-main {
+      padding: 12px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .pm-header-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .pm-header-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #94A3B8;
+    }
+
+    .pm-hero-card {
+      background: #1C1F24;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      flex-shrink: 0;
+    }
+
+    .pm-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pm-avatar-wrap {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .pm-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FACC15;
+    }
+
+    .pm-avatar-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #111315;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+    }
+
+    .pm-user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .pm-user-name {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #F8FAFC;
+    }
+
+    .pm-verified-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.10);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #A3E635;
+    }
+
+    .pm-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #94A3B8;
+    }
+
+    .pm-edit-btn {
+      margin-top: 16px;
+      width: 100%;
+      height: 40px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .pm-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .pm-card {
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .pm-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #262A32;
+    }
+
+    .pm-card-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      flex-shrink: 0;
+    }
+
+    .pm-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .pm-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #262A32;
+    }
+
+    .pm-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .pm-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .pm-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #F8FAFC;
+    }
+
+    .pm-item-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #94A3B8;
+    }
+
+    .pm-item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pm-item-right-tight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pm-value-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #94A3B8;
+    }
+
+    .pm-active-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      color: #A3E635;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .pm-toggle-off {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #262A32;
+      border: 1px solid #383E4A;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+    }
+
+    .pm-toggle-off-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #94A3B8;
+    }
+
+    .pm-toggle-on {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #A3E635;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .pm-toggle-on-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #111315;
+    }
+
+    .pm-logout-btn {
+      width: 100%;
+      height: 46px;
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F87171;
+      flex-shrink: 0;
+    }
+
+    .pm-bottom-nav {
+      margin-top: auto;
+      background: #16191D;
+      border-top: 1px solid #2A2E37;
+      padding: 8px 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .pm-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      padding: 6px 2px;
+      border-radius: 12px;
+    }
+
+    .pm-nav-item.active {
+      background: #A3E635;
+      color: #111315;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       16-Profile-Desktop (1280×800 Pixel-Accurate Spec)
+       ============================================================ */
+    .frame-profile-desktop {
+      width: 1280px;
+      height: 800px;
+      border-radius: 32px;
+      background: #111315;
+      border: 1px solid #2A2E37;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      color: #F8FAFC;
+      --bg: #111315;
+      --sidebar: #181B20;
+      --card: #1C1F24;
+      --inner: #14171B;
+      --border: #2A2E37;
+      --divider: #262A32;
+      --text: #F8FAFC;
+      --sub: #94A3B8;
+      --muted: #64748B;
+      --lime: #A3E635;
+      --gold: #FACC15;
+      --red: #EF4444;
+    }
+
+    .pd-sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pd-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pd-brand-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .pd-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .pd-brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--sub);
+    }
+
+    .pd-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pd-nav-item {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .pd-nav-item.active {
+      background: var(--lime);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .pd-sync-card {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pd-sync-label {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--sub);
+    }
+
+    .pd-sync-value {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--lime);
+    }
+
+    .pd-main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .pd-header-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .pd-header-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--sub);
+    }
+
+    .pd-hero-card {
+      background: var(--card);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .pd-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .pd-avatar-wrap {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+    }
+
+    .pd-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .pd-avatar-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .pd-user-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pd-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pd-user-name {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .pd-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.10);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pd-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--sub);
+    }
+
+    .pd-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pd-edit-btn {
+      height: 38px;
+      padding: 0 16px;
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .pd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .pd-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--divider);
+      flex-shrink: 0;
+    }
+
+    .pd-card-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .pd-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .pd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .pd-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .pd-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .pd-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .pd-item-sub {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--sub);
+    }
+
+    .pd-item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pd-item-right-tight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pd-value-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sub);
+    }
+
+    .pd-active-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pd-toggle-off {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #262A32;
+      border: 1px solid #383E4A;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+    }
+
+    .pd-toggle-off-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #94A3B8;
+    }
+
+    .pd-toggle-on {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--lime);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .pd-toggle-on-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .pd-logout-btn {
+      width: 100%;
+      height: 44px;
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #F87171;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       Desktop Split-Screen Auth & Pemulihan Akun (1280×800 Spec)
+       ============================================================ */
+    .frame-desktop-auth {
+      width: 1280px;
+      height: 800px;
+      border-radius: 32px;
+      border: 1px solid #2A2E37;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+      background: #111315;
+      color: #F8FAFC;
+      position: relative;
+      flex-shrink: 0;
+      --bg: #111315;
+      --card: #1C1F24;
+      --input-bg: #14171B;
+      --border: #2A2E37;
+      --text: #F8FAFC;
+      --sub: #94A3B8;
+      --lime: #A3E635;
+      --lime-done: rgba(163, 230, 53, 0.45);
+      --gold: #FACC15;
+    }
+
+    .da-left {
+      width: 52%;
+      padding: 56px;
+      background: linear-gradient(155deg, #1E1B10 0%, #111315 68%);
+      border-right: 1px solid #22252C;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .da-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .da-brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1.5px solid #FACC15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      flex-shrink: 0;
+    }
+
+    .da-brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #F8FAFC;
+    }
+
+    .da-brand-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #94A3B8;
+    }
+
+    .da-hero-block {
+      max-width: 500px;
+    }
+
+    .da-login-headline {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .da-login-desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #94A3B8;
+    }
+
+    .da-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .da-feature-card {
+      background: rgba(28, 31, 36, 0.85);
+      border: 1px solid #2A2E37;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .da-feature-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(163, 230, 53, 0.14);
+      color: #A3E635;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .da-feature-ico.gold {
+      background: rgba(250, 204, 21, 0.14);
+      color: #FACC15;
+    }
+
+    .da-feature-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #F8FAFC;
+    }
+
+    .da-feature-desc {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #94A3B8;
+    }
+
+    .da-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FACC15;
+      line-height: 1.2;
+    }
+
+    .da-recovery-headline {
+      margin-top: 12px;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .da-recovery-sub {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #94A3B8;
+      max-width: 440px;
+    }
+
+    .da-stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .da-step {
+      height: 52px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: rgba(28, 31, 36, 0.85);
+      border: 1px solid #2A2E37;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .da-step.active {
+      background: rgba(163, 230, 53, 0.05);
+      border: 1px solid rgba(163, 230, 53, 0.45);
+    }
+
+    .da-step-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .da-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .da-step.active .da-step-num {
+      background: #A3E635;
+      border-color: #A3E635;
+      color: #111315;
+      font-weight: 800;
+    }
+
+    .da-step.done .da-step-num {
+      background: #14171B;
+      border-color: #2A2E37;
+      color: #A3E635;
+    }
+
+    .da-step-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #94A3B8;
+      line-height: 1.3;
+    }
+
+    .da-step.active .da-step-title {
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .da-step-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #A3E635;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .da-right {
+      flex: 1;
+      padding: 48px;
+      background: #111315;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .da-card {
+      width: 100%;
+      max-width: 420px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .da-card-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .da-card-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #94A3B8;
+    }
+
+    .da-rec-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+    }
+
+    .da-rec-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #94A3B8;
+    }
+
+    .da-back-btn {
+      align-self: flex-start;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+      line-height: 1;
+    }
+
+    .da-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .da-progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FACC15;
+      line-height: 1.2;
+    }
+
+    .da-progress-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      height: 3px;
+    }
+
+    .da-progress-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: #2A2E37;
+    }
+
+    .da-progress-seg.active {
+      background: #A3E635;
+    }
+
+    .da-progress-seg.done {
+      background: rgba(163, 230, 53, 0.45);
+    }
+
+    .da-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .da-label-sub {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #94A3B8;
+    }
+
+    .da-label-strong {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #F8FAFC;
+    }
+
+    .da-input-login {
+      height: 44px;
+      background: #16191D;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #F8FAFC;
+    }
+
+    .da-input-rec {
+      height: 46px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #F8FAFC;
+    }
+
+    .da-input-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .da-input-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .da-input-dots {
+      font-size: 14px;
+      font-weight: 500;
+      color: #F8FAFC;
+      letter-spacing: 2px;
+    }
+
+    .da-input-ph {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #94A3B8;
+      white-space: nowrap;
+    }
+
+    .da-forgot-link {
+      align-self: flex-end;
+      font-size: 12px;
+      font-weight: 700;
+      color: #A3E635;
+      line-height: 1.3;
+    }
+
+    .da-captcha-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .da-captcha-box {
+      flex: 1;
+      height: 44px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      line-height: 1;
+    }
+
+    .da-captcha-refresh {
+      width: 44px;
+      height: 44px;
+      background: #1C1F24;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .da-security-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94A3B8;
+      line-height: 1.3;
+    }
+
+    .da-phone-input {
+      height: 46px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .da-phone-cc {
+      margin-left: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1;
+    }
+
+    .da-phone-divider {
+      width: 1px;
+      height: 20px;
+      background: #2A2E37;
+      margin: 0 10px;
+      flex-shrink: 0;
+    }
+
+    .da-phone-num {
+      font-size: 14px;
+      font-weight: 400;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .da-info-banner {
+      height: 42px;
+      background: rgba(250, 204, 21, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.30);
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #F8FAFC;
+      line-height: 1.3;
+    }
+
+    .da-otp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .da-otp-box {
+      height: 52px;
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .da-otp-box.active {
+      border: 1.5px solid #A3E635;
+    }
+
+    .da-otp-cursor {
+      width: 2px;
+      height: 18px;
+      border-radius: 2px;
+      background: #A3E635;
+    }
+
+    .da-otp-dot {
+      color: #64748B;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .da-otp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .da-otp-timer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .da-otp-change {
+      font-size: 12px;
+      font-weight: 700;
+      color: #A3E635;
+      white-space: nowrap;
+    }
+
+    .da-pw-rules {
+      background: #14171B;
+      border: 1px solid #2A2E37;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .da-pw-rules-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.3;
+    }
+
+    .da-pw-rule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #94A3B8;
+      line-height: 1.3;
+    }
+
+    .da-cta {
+      width: 100%;
+      height: 46px;
+      background: #A3E635;
+      color: #111315;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      line-height: 1;
+    }
+
+    .da-footer {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #94A3B8;
+      line-height: 1.35;
+    }
+
+    .da-footer-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #A3E635;
+    }
   </style>
 </head>
 <body>
@@ -1170,7 +3117,7 @@
   <header class="showcase-banner">
     <div>
       <h1 class="banner-title">Ini Saku — UI/UX Design</h1>
-      <p class="banner-sub">Personal Finance Tracker • Dark &amp; Light Theme • Mobile &amp; Desktop Responsive • 17 Artboards</p>
+      <p class="banner-sub">Personal Finance Tracker • Dark &amp; Light Theme • Mobile &amp; Desktop Responsive • 23 Artboards</p>
     </div>
     <div class="banner-badges">
       <div class="banner-badge-gold">Mobile 390×844 + Desktop 1280×800</div>
@@ -1301,7 +3248,7 @@
 
         <div class="artboard-wrap">
           <div class="artboard-label">01-Login-Mobile • 390×844</div>
-          <div class="frame frame-mobile theme-dark">
+          <div class="frame frame-auth">
             <div class="status-bar">
               <span>09:41</span>
               <div class="status-icons">
@@ -1309,41 +3256,66 @@
                 <i data-lucide="battery-full" width="14" height="14"></i>
               </div>
             </div>
-            <div class="auth-center">
-              <div class="auth-hero">
-                <div class="wallet-badge-lg"><i data-lucide="wallet" width="32" height="32"></i></div>
-                <div class="t-balance" style="font-size:26px;">Ini Saku</div>
-                <div class="t-caption" style="font-size:13px;">Catat arus kas harian dengan cepat &amp; rapi</div>
+            <div class="login-body">
+              <div class="login-hero">
+                <div class="login-wallet-box">
+                  <i data-lucide="wallet" width="30" height="30"></i>
+                </div>
+                <div class="login-title">Ini Saku</div>
+                <div class="login-subtitle">Catat arus kas harian dengan cepat &amp; rapi</div>
               </div>
 
-              <div style="display:flex; flex-direction:column; gap:16px;">
-                <div class="field-group">
-                  <label class="field-label">Email</label>
-                  <div class="input-box">
-                    <div class="input-left">
-                      <i data-lucide="mail" width="16" height="16" style="color:var(--sub);"></i>
-                      <span>kania@inisaku.id</span>
+              <div class="login-form">
+                <div class="login-field">
+                  <label class="login-label">Email/Nomor WhatsApp</label>
+                  <div class="login-input">
+                    <div class="login-input-left">
+                      <i data-lucide="mail" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="login-input-value">kania@inisaku.id</span>
                     </div>
                   </div>
                 </div>
-                <div class="field-group">
-                  <label class="field-label">Password</label>
-                  <div class="input-box">
-                    <div class="input-left">
-                      <i data-lucide="lock" width="16" height="16" style="color:var(--sub);"></i>
-                      <span>••••••••••</span>
+
+                <div class="login-field">
+                  <label class="login-label">Kata Sandi</label>
+                  <div class="login-input">
+                    <div class="login-input-left">
+                      <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="login-input-dots">••••••••••</span>
                     </div>
-                    <i data-lucide="eye-off" width="16" height="16" style="color:var(--sub);"></i>
+                    <i data-lucide="eye-off" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  </div>
+                  <div class="login-forgot-link">Lupa Kata Sandi?</div>
+                </div>
+
+                <div class="login-field">
+                  <label class="login-label-captcha">CAPTCHA</label>
+                  <div class="captcha-row">
+                    <div class="captcha-code-box">7K M4 P</div>
+                    <div class="captcha-refresh-btn">
+                      <i data-lucide="rotate-cw" width="16" height="16"></i>
+                    </div>
+                  </div>
+                  <div class="captcha-input-wrap">
+                    <div class="login-input">
+                      <span class="login-placeholder">Masukkan kode CAPTCHA</span>
+                    </div>
                   </div>
                 </div>
-                <div class="btn-primary" style="margin-top:6px;">
+
+                <div class="security-note">
+                  <i data-lucide="shield-check" width="15" height="15" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>Dilindungi keamanan ganda &amp; OTP</span>
+                </div>
+
+                <div class="auth-cta">
                   <span>Masuk</span>
                   <i data-lucide="arrow-right" width="16" height="16"></i>
                 </div>
-              </div>
 
-              <div class="auth-footer">
-                Belum punya akun? <span class="link-lime">Daftar Sekarang</span>
+                <div class="login-footer">
+                  Belum punya akun? <span class="login-footer-link">Daftar Sekarang</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2038,77 +4010,196 @@
         </div>
 
         <div class="artboard-wrap">
-          <div class="artboard-label">08-Profile-Mobile • 390×844</div>
-          <div class="frame frame-mobile theme-dark">
-            <div class="status-bar">
+          <div class="artboard-label">08-Profile-Mobile • 390×1333</div>
+          <div class="frame frame-profile-mobile">
+            <div class="pm-status-bar">
               <span>09:41</span>
-              <div class="status-icons">
+              <div class="pm-status-icons">
                 <i data-lucide="wifi" width="14" height="14"></i>
                 <i data-lucide="battery-full" width="14" height="14"></i>
               </div>
             </div>
-            <div class="screen-body" style="gap:14px;">
-              <div class="app-header">
-                <div>
-                  <div class="t-title">Profil Pembuat</div>
-                  <div class="t-caption">Identitas &amp; preferensi tampilan</div>
-                </div>
-                <div class="wallet-badge"><i data-lucide="award" width="17" height="17"></i></div>
+
+            <div class="pm-main">
+              <div>
+                <div class="pm-header-title">Profil Akun</div>
+                <div class="pm-header-sub">Kelola akun, keamanan &amp; preferensi aplikasi</div>
               </div>
 
-              <div class="profile-card" style="padding:16px; gap:14px;">
-                <div class="profile-top">
-                  <div class="avatar-gold" style="width:52px; height:52px; font-size:18px;">KS</div>
-                  <div>
-                    <div class="t-caption c-gold" style="font-weight:700; text-transform:uppercase; font-size:10.5px;">Pengembang Aplikasi</div>
-                    <div class="t-title" style="font-size:17px;">Kania Salsabila</div>
-                    <div class="t-caption">Flutter Modul 10</div>
+              <div class="pm-hero-card">
+                <div class="pm-hero-top">
+                  <div class="pm-avatar-wrap">
+                    <div class="pm-avatar">KS</div>
+                    <div class="pm-avatar-badge">
+                      <i data-lucide="camera" width="12" height="12"></i>
+                    </div>
+                  </div>
+                  <div class="pm-user-info">
+                    <div class="pm-user-name">Kania Salsabila</div>
+                    <div class="pm-verified-pill">
+                      <i data-lucide="check" width="11" height="11" style="color:#A3E635;"></i>
+                      <span>Akun Terverifikasi</span>
+                    </div>
+                    <div class="pm-contact-row">
+                      <i data-lucide="mail" width="12" height="12" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span>kania@inisaku.id</span>
+                    </div>
+                    <div class="pm-contact-row num">
+                      <i data-lucide="phone" width="12" height="12" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span>+62 812-****-5678</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm-edit-btn">
+                  <i data-lucide="pencil" width="13" height="13" style="color:#F8FAFC;"></i>
+                  <span>Edit Profil</span>
+                </div>
+              </div>
+
+              <div class="pm-groups">
+                <div class="pm-card">
+                  <div class="pm-card-head">
+                    <div class="pm-card-ico">
+                      <i data-lucide="user" width="15" height="15"></i>
+                    </div>
+                    <span class="pm-card-title">Akun</span>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Data Pribadi</span>
+                      <span class="pm-item-sub">Nama, Email, Nomor WhatsApp</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Rekening</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Kategori</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
                   </div>
                 </div>
 
-                <div style="display:flex; flex-direction:column; gap:8px;">
-                  <div class="info-box" style="padding:9px 12px;">
-                    <span class="t-caption" style="font-size:11px;">Nama Lengkap</span>
-                    <span class="t-body" style="font-weight:700;">Kania Salsabila</span>
+                <div class="pm-card">
+                  <div class="pm-card-head">
+                    <div class="pm-card-ico">
+                      <i data-lucide="shield-check" width="15" height="15"></i>
+                    </div>
+                    <span class="pm-card-title">Keamanan</span>
                   </div>
-                  <div class="info-box" style="padding:9px 12px;">
-                    <span class="t-caption" style="font-size:11px;">NIM</span>
-                    <span class="t-body num" style="font-weight:700;">231011400001</span>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Ubah Sandi</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
                   </div>
-                  <div class="info-box" style="padding:9px 12px;">
-                    <span class="t-caption" style="font-size:11px;">Kelas</span>
-                    <span class="t-body" style="font-weight:700;">05TPLP001</span>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">PIN/Biometrik</span>
+                    </div>
+                    <div class="pm-toggle-off">
+                      <div class="pm-toggle-off-thumb"></div>
+                    </div>
                   </div>
-                  <div class="info-box" style="padding:9px 12px;">
-                    <span class="t-caption" style="font-size:11px;">Program Studi</span>
-                    <span class="t-body" style="font-weight:700;">Teknik Informatika</span>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">OTP WA</span>
+                      <span class="pm-item-sub">Verifikasi 2 langkah</span>
+                    </div>
+                    <div class="pm-item-right">
+                      <span class="pm-active-pill">Aktif</span>
+                      <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                    </div>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Perangkat</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="pm-card">
+                  <div class="pm-card-head">
+                    <div class="pm-card-ico">
+                      <i data-lucide="sliders-horizontal" width="15" height="15"></i>
+                    </div>
+                    <span class="pm-card-title">Preferensi</span>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Mode Malam</span>
+                      <span class="pm-item-sub">Tampilan gelap nyaman di mata</span>
+                    </div>
+                    <div class="pm-toggle-on">
+                      <div class="pm-toggle-on-thumb"></div>
+                    </div>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Mata Uang</span>
+                    </div>
+                    <div class="pm-item-right-tight">
+                      <span class="pm-value-text">IDR — Rupiah</span>
+                      <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                    </div>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Notifikasi</span>
+                    </div>
+                    <div class="pm-toggle-on">
+                      <div class="pm-toggle-on-thumb"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pm-card">
+                  <div class="pm-card-head">
+                    <div class="pm-card-ico">
+                      <i data-lucide="more-horizontal" width="15" height="15"></i>
+                    </div>
+                    <span class="pm-card-title">Lainnya</span>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Ekspor Laporan</span>
+                      <span class="pm-item-sub">PDF/CSV</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Bantuan</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pm-item">
+                    <div class="pm-item-left">
+                      <span class="pm-item-title">Privasi</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="15" height="15" style="color:#64748B; flex-shrink:0;"></i>
                   </div>
                 </div>
               </div>
 
-              <div class="setting-row" style="padding:12px 14px;">
-                <div class="brand-inline">
-                  <div class="icon-btn"><i data-lucide="moon" width="16" height="16" style="color:var(--gold-bullion);"></i></div>
-                  <div>
-                    <div class="t-body" style="font-weight:700;">Mode Malam</div>
-                    <div class="t-caption" style="font-size:11px;">Tema kontras tinggi #111315</div>
-                  </div>
-                </div>
-                <div class="switch-track"><div class="switch-thumb"></div></div>
-              </div>
-
-              <div class="btn-danger" style="margin-top:auto;">
-                <i data-lucide="log-out" width="16" height="16"></i>
-                <span>Logout dari Akun</span>
+              <div class="pm-logout-btn">
+                <i data-lucide="log-out" width="16" height="16" style="color:#EF4444;"></i>
+                <span>Keluar dari Akun</span>
               </div>
             </div>
 
-            <nav class="bottom-nav">
-              <div class="nav-item"><i data-lucide="home" width="17" height="17"></i><span>Beranda</span></div>
-              <div class="nav-item"><i data-lucide="receipt" width="17" height="17"></i><span>Riwayat</span></div>
-              <div class="nav-item"><i data-lucide="target" width="17" height="17"></i><span>Target</span></div>
-              <div class="nav-item"><i data-lucide="plus-circle" width="17" height="17"></i><span>Tambah</span></div>
-              <div class="nav-item active"><i data-lucide="user" width="17" height="17"></i><span>Profil</span></div>
+            <nav class="pm-bottom-nav">
+              <div class="pm-nav-item"><i data-lucide="home" width="17" height="17"></i><span>Beranda</span></div>
+              <div class="pm-nav-item"><i data-lucide="receipt" width="17" height="17"></i><span>Riwayat</span></div>
+              <div class="pm-nav-item"><i data-lucide="target" width="17" height="17"></i><span>Target</span></div>
+              <div class="pm-nav-item"><i data-lucide="plus-circle" width="17" height="17"></i><span>Tambah</span></div>
+              <div class="pm-nav-item active"><i data-lucide="user" width="17" height="17"></i><span>Profil</span></div>
             </nav>
           </div>
         </div>
@@ -2118,7 +4209,225 @@
 
     <section class="row-section">
       <div class="row-header">
-        <span class="row-pill row-pill-gold">Baris 2 • Desktop Version</span>
+        <span class="row-pill">Baris 2 • Pemulihan Akun</span>
+        <h2 class="row-title">Alur Lupa Sandi &amp; OTP WhatsApp — Mobile (390×844)</h2>
+        <span class="row-desc">3 langkah verifikasi akun dengan WhatsApp OTP &amp; validasi kata sandi baru</span>
+      </div>
+
+      <div class="artboard-row">
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">1. Lupa Sandi - Mobile • 390×844</div>
+          <div class="frame frame-auth">
+            <div class="status-bar">
+              <span>09:41</span>
+              <div class="status-icons">
+                <i data-lucide="wifi" width="14" height="14"></i>
+                <i data-lucide="battery-full" width="14" height="14"></i>
+              </div>
+            </div>
+            <div class="recovery-body">
+              <div class="recovery-header">
+                <div class="recovery-back-btn">
+                  <i data-lucide="chevron-left" width="18" height="18"></i>
+                </div>
+                <span class="recovery-header-title">Pemulihan akun</span>
+              </div>
+
+              <div class="recovery-stepper">
+                <div class="stepper-label">LANGKAH 1 DARI 3</div>
+                <div class="stepper-bars">
+                  <div class="stepper-seg active"></div>
+                  <div class="stepper-seg"></div>
+                  <div class="stepper-seg"></div>
+                </div>
+              </div>
+
+              <div class="recovery-intro">
+                <div class="recovery-icon-badge">
+                  <i data-lucide="phone" width="19" height="19"></i>
+                </div>
+                <div class="recovery-title">Lupa Sandi</div>
+                <div class="recovery-desc">Masukkan nomor WhatsApp yang terdaftar di akun Ini Saku.</div>
+              </div>
+
+              <div class="recovery-form">
+                <label class="recovery-label">Nomor WhatsApp</label>
+                <div class="recovery-phone-input">
+                  <i data-lucide="phone" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  <span class="phone-cc">+62</span>
+                  <span class="phone-divider"></span>
+                  <span class="phone-number">812 3456 5678</span>
+                </div>
+
+                <div class="recovery-banner">
+                  <i data-lucide="message-circle" width="16" height="16" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>Kode OTP 6 digit akan dikirim ke WhatsApp.</span>
+                </div>
+
+                <div class="auth-cta" style="margin-top:18px;">
+                  <span>Kirim Kode OTP</span>
+                  <i data-lucide="arrow-right" width="16" height="16"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">2. Verifikasi OTP WA - Mobile • 390×844</div>
+          <div class="frame frame-auth">
+            <div class="status-bar">
+              <span>09:41</span>
+              <div class="status-icons">
+                <i data-lucide="wifi" width="14" height="14"></i>
+                <i data-lucide="battery-full" width="14" height="14"></i>
+              </div>
+            </div>
+            <div class="recovery-body">
+              <div class="recovery-header">
+                <div class="recovery-back-btn">
+                  <i data-lucide="chevron-left" width="18" height="18"></i>
+                </div>
+                <span class="recovery-header-title">Pemulihan akun</span>
+              </div>
+
+              <div class="recovery-stepper">
+                <div class="stepper-label">LANGKAH 2 DARI 3</div>
+                <div class="stepper-bars">
+                  <div class="stepper-seg done"></div>
+                  <div class="stepper-seg active"></div>
+                  <div class="stepper-seg"></div>
+                </div>
+              </div>
+
+              <div class="recovery-intro">
+                <div class="recovery-icon-badge">
+                  <i data-lucide="message-circle" width="19" height="19"></i>
+                </div>
+                <div class="recovery-title">Verifikasi OTP WA</div>
+                <div class="recovery-desc">Masukkan kode 6 digit yang dikirim ke WhatsApp +62 812-****-5678.</div>
+              </div>
+
+              <div class="recovery-form">
+                <label class="recovery-label">Kode OTP</label>
+                <div class="otp-grid">
+                  <div class="otp-box active">
+                    <span class="otp-cursor"></span>
+                  </div>
+                  <div class="otp-box"><span class="otp-dot">•</span></div>
+                  <div class="otp-box"><span class="otp-dot">•</span></div>
+                  <div class="otp-box"><span class="otp-dot">•</span></div>
+                  <div class="otp-box"><span class="otp-dot">•</span></div>
+                  <div class="otp-box"><span class="otp-dot">•</span></div>
+                </div>
+
+                <div class="otp-meta-row">
+                  <div class="otp-timer">
+                    <i data-lucide="clock" width="14" height="14" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Kirim ulang 00:59</span>
+                  </div>
+                  <span class="otp-change-link">Ubah nomor WA</span>
+                </div>
+
+                <div class="auth-cta" style="margin-top:18px;">
+                  <span>Verifikasi Kode</span>
+                  <i data-lucide="arrow-right" width="16" height="16"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">3. Sandi Baru - Mobile • 390×844</div>
+          <div class="frame frame-auth">
+            <div class="status-bar">
+              <span>09:41</span>
+              <div class="status-icons">
+                <i data-lucide="wifi" width="14" height="14"></i>
+                <i data-lucide="battery-full" width="14" height="14"></i>
+              </div>
+            </div>
+            <div class="recovery-body">
+              <div class="recovery-header">
+                <div class="recovery-back-btn">
+                  <i data-lucide="chevron-left" width="18" height="18"></i>
+                </div>
+                <span class="recovery-header-title">Pemulihan akun</span>
+              </div>
+
+              <div class="recovery-stepper">
+                <div class="stepper-label">LANGKAH 3 DARI 3</div>
+                <div class="stepper-bars">
+                  <div class="stepper-seg done"></div>
+                  <div class="stepper-seg done"></div>
+                  <div class="stepper-seg active"></div>
+                </div>
+              </div>
+
+              <div class="recovery-intro">
+                <div class="recovery-icon-badge">
+                  <i data-lucide="lock" width="19" height="19"></i>
+                </div>
+                <div class="recovery-title">Sandi Baru</div>
+                <div class="recovery-desc">Buat kata sandi baru untuk kembali masuk ke akunmu.</div>
+              </div>
+
+              <div class="recovery-form-gap">
+                <div>
+                  <label class="recovery-label">Kata Sandi Baru</label>
+                  <div class="recovery-input">
+                    <div class="login-input-left">
+                      <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="login-placeholder">Masukkan kata sandi baru</span>
+                    </div>
+                    <i data-lucide="eye" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="recovery-label">Konfirmasi</label>
+                  <div class="recovery-input">
+                    <div class="login-input-left">
+                      <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="login-placeholder">Ulangi kata sandi baru</span>
+                    </div>
+                    <i data-lucide="eye" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="pw-rules-card">
+                  <div class="pw-rules-title">Syarat kata sandi</div>
+                  <div class="pw-rule-item">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 8 karakter</span>
+                  </div>
+                  <div class="pw-rule-item">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 1 huruf besar</span>
+                  </div>
+                  <div class="pw-rule-item">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 1 angka</span>
+                  </div>
+                </div>
+
+                <div class="auth-cta" style="margin-top:4px;">
+                  <span>Simpan &amp; Masuk</span>
+                  <i data-lucide="check" width="16" height="16"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="row-section">
+      <div class="row-header">
+        <span class="row-pill row-pill-gold">Baris 3 • Desktop Version</span>
         <h2 class="row-title">Desktop Responsive Screens (1280×800)</h2>
         <span class="row-desc">Split-Screen Auth &amp; Sidebar NavigationRail • Grafik Lebar &amp; Grid Multi-Kolom</span>
       </div>
@@ -2127,81 +4436,112 @@
 
         <div class="artboard-wrap">
           <div class="artboard-label">09-Login-Desktop • 1280×800</div>
-          <div class="frame frame-desktop theme-dark">
-            <div class="split-left">
-              <div class="brand-inline" style="gap:14px;">
-                <div class="wallet-badge-lg" style="width:52px; height:52px; border-radius:16px;"><i data-lucide="wallet" width="26" height="26"></i></div>
+          <div class="frame-desktop-auth">
+            <div class="da-left">
+              <div class="da-brand">
+                <div class="da-brand-icon">
+                  <i data-lucide="wallet" width="20" height="20"></i>
+                </div>
                 <div>
-                  <div class="t-title" style="font-size:22px;">Ini Saku</div>
-                  <div class="t-caption">High-Contrast Neo-Fintech</div>
+                  <div class="da-brand-name">Ini Saku</div>
+                  <div class="da-brand-sub">High-Contrast Neo-Fintech</div>
                 </div>
               </div>
 
-              <div style="display:flex; flex-direction:column; gap:12px; max-width:480px;">
-                <div class="t-balance" style="font-size:34px; line-height:1.18;">Kendalikan Arus Kas &amp; Target Tabunganmu.</div>
-                <div class="t-body" style="color:var(--sub);">Pantau pemasukan, pengeluaran, kurs mata uang realtime, serta pertumbuhan tabungan dalam satu dashboard responsif.</div>
+              <div class="da-hero-block">
+                <div class="da-login-headline">Kendalikan Arus Kas &amp; Target Tabunganmu.</div>
+                <div class="da-login-desc">Pantau pemasukan, pengeluaran, kurs mata uang realtime, serta pertumbuhan tabungan dalam satu dashboard responsif.</div>
               </div>
 
-              <div class="feature-stack">
-                <div class="feature-item">
-                  <div class="goal-ico"><i data-lucide="bar-chart-3" width="18" height="18"></i></div>
+              <div class="da-feature-list">
+                <div class="da-feature-card">
+                  <div class="da-feature-ico">
+                    <i data-lucide="bar-chart-2" width="18" height="18"></i>
+                  </div>
                   <div>
-                    <div class="t-body" style="font-weight:700;">Grafik Arus Kas 6 Bulan</div>
-                    <div class="t-caption">Bandingkan pemasukan dan pengeluaran secara visual.</div>
+                    <div class="da-feature-title">Grafik Arus Kas 6 Bulan</div>
+                    <div class="da-feature-desc">Bandingkan pemasukan dan pengeluaran secara visual.</div>
                   </div>
                 </div>
-                <div class="feature-item">
-                  <div class="goal-ico" style="background:rgba(250,204,21,0.14); color:var(--gold-bullion);"><i data-lucide="globe" width="18" height="18"></i></div>
+                <div class="da-feature-card">
+                  <div class="da-feature-ico gold">
+                    <i data-lucide="globe" width="18" height="18"></i>
+                  </div>
                   <div>
-                    <div class="t-body" style="font-weight:700;">Kurs Mata Uang API</div>
-                    <div class="t-caption">Referensi nilai tukar USD, SGD, dan EUR langsung ke IDR.</div>
+                    <div class="da-feature-title">Kurs Mata Uang API</div>
+                    <div class="da-feature-desc">Referensi nilai tukar USD, SGD, dan EUR langsung ke IDR.</div>
                   </div>
                 </div>
-                <div class="feature-item">
-                  <div class="goal-ico"><i data-lucide="target" width="18" height="18"></i></div>
+                <div class="da-feature-card">
+                  <div class="da-feature-ico">
+                    <i data-lucide="target" width="18" height="18"></i>
+                  </div>
                   <div>
-                    <div class="t-body" style="font-weight:700;">Target Tabungan Terukur</div>
-                    <div class="t-caption">Lacak progres impian finansial dengan progress bar otomatis.</div>
+                    <div class="da-feature-title">Target Tabungan Terukur</div>
+                    <div class="da-feature-desc">Lacak progres impian finansial dengan progress bar otomatis.</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="split-right">
-              <div class="auth-desktop-card">
-                <div style="display:flex; flex-direction:column; gap:6px;">
-                  <div class="t-title" style="font-size:22px;">Masuk ke Ini Saku</div>
-                  <div class="t-caption">Masukkan email dan password akunmu.</div>
+            <div class="da-right">
+              <div class="da-card">
+                <div>
+                  <div class="da-card-title">Masuk ke Ini Saku</div>
+                  <div class="da-card-sub">Masuk dengan email atau nomor WhatsApp.</div>
                 </div>
 
-                <div class="field-group">
-                  <label class="field-label">Email</label>
-                  <div class="input-box">
-                    <div class="input-left">
-                      <i data-lucide="mail" width="16" height="16" style="color:var(--sub);"></i>
-                      <span>kania@inisaku.id</span>
+                <div class="da-field">
+                  <label class="da-label-sub">Email/Nomor WhatsApp</label>
+                  <div class="da-input-login">
+                    <div class="da-input-left">
+                      <i data-lucide="mail" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="da-input-val">kania@inisaku.id</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="field-group">
-                  <label class="field-label">Password</label>
-                  <div class="input-box">
-                    <div class="input-left">
-                      <i data-lucide="lock" width="16" height="16" style="color:var(--sub);"></i>
-                      <span>••••••••••</span>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div class="da-field">
+                    <label class="da-label-sub">Kata Sandi</label>
+                    <div class="da-input-login">
+                      <div class="da-input-left">
+                        <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                        <span class="da-input-dots">••••••••••</span>
+                      </div>
+                      <i data-lucide="eye-off" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
                     </div>
-                    <i data-lucide="eye-off" width="16" height="16" style="color:var(--sub);"></i>
+                  </div>
+                  <div class="da-forgot-link">Lupa Kata Sandi?</div>
+                </div>
+
+                <div class="da-field">
+                  <label class="da-label-strong">CAPTCHA</label>
+                  <div>
+                    <div class="da-captcha-row">
+                      <div class="da-captcha-box">7K M4 P</div>
+                      <div class="da-captcha-refresh">
+                        <i data-lucide="rotate-cw" width="16" height="16"></i>
+                      </div>
+                    </div>
+                    <div class="da-input-login" style="margin-top:8px;">
+                      <span class="da-input-ph">Masukkan kode CAPTCHA</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="btn-primary">
+                <div class="da-security-note">
+                  <i data-lucide="shield-check" width="15" height="15" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>Dilindungi keamanan ganda &amp; OTP</span>
+                </div>
+
+                <div class="da-cta">
                   <span>Masuk</span>
                   <i data-lucide="arrow-right" width="16" height="16"></i>
                 </div>
 
-                <div class="auth-footer">
-                  Belum punya akun? <span class="link-lime">Daftar Sekarang</span>
+                <div class="da-footer">
+                  Belum punya akun? <span class="da-footer-link">Daftar Sekarang</span>
                 </div>
               </div>
             </div>
@@ -3031,81 +5371,526 @@
 
         <div class="artboard-wrap">
           <div class="artboard-label">16-Profile-Desktop • 1280×800</div>
-          <div class="frame frame-desktop theme-dark">
-            <aside class="rail">
-              <div class="brand-inline">
-                <div class="wallet-badge"><i data-lucide="wallet" width="18" height="18"></i></div>
-                <div>
-                  <div class="t-title">Ini Saku</div>
-                  <div class="t-caption">Desktop App</div>
+          <div class="frame-profile-desktop">
+            <aside class="pd-sidebar">
+              <div>
+                <div class="pd-brand">
+                  <div class="pd-brand-ico"><i data-lucide="wallet" width="18" height="18"></i></div>
+                  <div>
+                    <div class="pd-brand-name">Ini Saku</div>
+                    <div class="pd-brand-sub">Desktop App</div>
+                  </div>
                 </div>
+                <nav class="pd-nav">
+                  <div class="pd-nav-item"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
+                  <div class="pd-nav-item"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
+                  <div class="pd-nav-item"><i data-lucide="target" width="18" height="18"></i><span>Target</span></div>
+                  <div class="pd-nav-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
+                  <div class="pd-nav-item active"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
+                </nav>
               </div>
-              <nav class="rail-nav">
-                <div class="rail-item"><i data-lucide="home" width="18" height="18"></i><span>Beranda</span></div>
-                <div class="rail-item"><i data-lucide="receipt" width="18" height="18"></i><span>Riwayat</span></div>
-                <div class="rail-item"><i data-lucide="target" width="18" height="18"></i><span>Target</span></div>
-                <div class="rail-item"><i data-lucide="plus-circle" width="18" height="18"></i><span>Tambah</span></div>
-                <div class="rail-item active"><i data-lucide="user" width="18" height="18"></i><span>Profil</span></div>
-              </nav>
-              <div class="card" style="margin-top:auto; padding:12px;">
-                <div class="t-caption">Status Sinkronisasi</div>
-                <div class="t-body c-income" style="font-weight:700; margin-top:2px;">Online • Lokal &amp; API</div>
+              <div class="pd-sync-card">
+                <div class="pd-sync-label">Status Sinkronisasi</div>
+                <div class="pd-sync-value">Online • Lokal &amp; API</div>
               </div>
             </aside>
 
-            <div class="desktop-main" style="gap:22px;">
-              <div class="app-header">
+            <div class="pd-main">
+              <div>
+                <div class="pd-header-title">Profil Akun</div>
+                <div class="pd-header-sub">Kelola akun, keamanan &amp; preferensi aplikasi</div>
+              </div>
+
+              <div class="pd-hero-card">
+                <div class="pd-hero-left">
+                  <div class="pd-avatar-wrap">
+                    <div class="pd-avatar">KS</div>
+                    <div class="pd-avatar-badge">
+                      <i data-lucide="camera" width="12" height="12"></i>
+                    </div>
+                  </div>
+                  <div class="pd-user-details">
+                    <div class="pd-user-row">
+                      <div class="pd-user-name">Kania Salsabila</div>
+                      <div class="pd-verified-pill">
+                        <i data-lucide="check" width="11" height="11" style="color:#A3E635;"></i>
+                        <span>Akun Terverifikasi</span>
+                      </div>
+                    </div>
+                    <div class="pd-contact-row">
+                      <span class="pd-contact-item">
+                        <i data-lucide="mail" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                        <span>kania@inisaku.id</span>
+                      </span>
+                      <span class="pd-contact-item num">
+                        <i data-lucide="phone" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                        <span>+62 812-****-5678</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pd-edit-btn">
+                  <i data-lucide="pencil" width="13" height="13" style="color:#F8FAFC;"></i>
+                  <span>Edit Profil</span>
+                </div>
+              </div>
+
+              <div class="pd-grid">
+                <div class="pd-card">
+                  <div class="pd-card-head">
+                    <div class="pd-card-ico">
+                      <i data-lucide="user" width="15" height="15"></i>
+                    </div>
+                    <span class="pd-card-title">Akun</span>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Data Pribadi</span>
+                      <span class="pd-item-sub">Nama, Email, Nomor WhatsApp</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Rekening</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Kategori</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="pd-card">
+                  <div class="pd-card-head">
+                    <div class="pd-card-ico">
+                      <i data-lucide="shield-check" width="15" height="15"></i>
+                    </div>
+                    <span class="pd-card-title">Keamanan</span>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Ubah Sandi</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">PIN/Biometrik</span>
+                    </div>
+                    <div class="pd-toggle-off">
+                      <div class="pd-toggle-off-thumb"></div>
+                    </div>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">OTP WA</span>
+                      <span class="pd-item-sub">Verifikasi 2 langkah</span>
+                    </div>
+                    <div class="pd-item-right">
+                      <span class="pd-active-pill">Aktif</span>
+                      <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                    </div>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Perangkat</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="pd-card">
+                  <div class="pd-card-head">
+                    <div class="pd-card-ico">
+                      <i data-lucide="sliders-horizontal" width="15" height="15"></i>
+                    </div>
+                    <span class="pd-card-title">Preferensi</span>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Mode Malam</span>
+                      <span class="pd-item-sub">Tampilan gelap nyaman di mata</span>
+                    </div>
+                    <div class="pd-toggle-on">
+                      <div class="pd-toggle-on-thumb"></div>
+                    </div>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Mata Uang</span>
+                    </div>
+                    <div class="pd-item-right-tight">
+                      <span class="pd-value-text">IDR — Rupiah</span>
+                      <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                    </div>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Notifikasi</span>
+                    </div>
+                    <div class="pd-toggle-on">
+                      <div class="pd-toggle-on-thumb"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pd-card">
+                  <div class="pd-card-head">
+                    <div class="pd-card-ico">
+                      <i data-lucide="more-horizontal" width="15" height="15"></i>
+                    </div>
+                    <span class="pd-card-title">Lainnya</span>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Ekspor Laporan</span>
+                      <span class="pd-item-sub">PDF/CSV</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Bantuan</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                  <div class="pd-item">
+                    <div class="pd-item-left">
+                      <span class="pd-item-title">Privasi</span>
+                    </div>
+                    <i data-lucide="chevron-right" width="14" height="14" style="color:#64748B; flex-shrink:0;"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pd-logout-btn">
+                <i data-lucide="log-out" width="15" height="15" style="color:#EF4444;"></i>
+                <span>Keluar dari Akun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="row-section">
+      <div class="row-header">
+        <span class="row-pill row-pill-gold">Baris 4 • Pemulihan Akun Desktop</span>
+        <h2 class="row-title">Alur Lupa Sandi &amp; OTP WhatsApp — Desktop (1280×800)</h2>
+        <span class="row-desc">Split-screen 3 langkah verifikasi akun dengan Vertical Stepper &amp; progress bar horizontal</span>
+      </div>
+
+      <div class="artboard-row">
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">1. Lupa Sandi - Desktop • 1280×800</div>
+          <div class="frame-desktop-auth">
+            <div class="da-left">
+              <div class="da-brand">
+                <div class="da-brand-icon">
+                  <i data-lucide="wallet" width="20" height="20"></i>
+                </div>
                 <div>
-                  <div class="t-title" style="font-size:22px;">Profil &amp; Pengaturan</div>
-                  <div class="t-caption">Informasi pembuat aplikasi &amp; preferensi tema</div>
-                </div>
-                <span class="hero-pill" style="background:rgba(250,204,21,0.14); color:var(--gold-bullion);">Desktop Breakpoint ≥ 768px</span>
-              </div>
-
-              <div class="profile-card" style="padding:26px; gap:22px;">
-                <div class="profile-top">
-                  <div class="avatar-gold" style="width:68px; height:68px; font-size:22px;">KS</div>
-                  <div>
-                    <div class="t-caption c-gold" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Profil Pembuat</div>
-                    <div class="t-title" style="font-size:22px; margin-top:2px;">Kania Salsabila</div>
-                    <div class="t-caption">Pengembang Aplikasi Keuangan Ini Saku • Flutter Modul 10</div>
-                  </div>
-                </div>
-
-                <div class="grid-2" style="gap:16px;">
-                  <div class="info-box" style="padding:14px 16px;">
-                    <span class="t-caption">Nama Lengkap</span>
-                    <span class="t-body" style="font-weight:700; font-size:15px;">Kania Salsabila</span>
-                  </div>
-                  <div class="info-box" style="padding:14px 16px;">
-                    <span class="t-caption">NIM</span>
-                    <span class="t-body num" style="font-weight:700; font-size:15px;">231011400001</span>
-                  </div>
-                  <div class="info-box" style="padding:14px 16px;">
-                    <span class="t-caption">Kelas</span>
-                    <span class="t-body" style="font-weight:700; font-size:15px;">05TPLP001</span>
-                  </div>
-                  <div class="info-box" style="padding:14px 16px;">
-                    <span class="t-caption">Program Studi</span>
-                    <span class="t-body" style="font-weight:700; font-size:15px;">Teknik Informatika</span>
-                  </div>
+                  <div class="da-brand-name">Ini Saku</div>
+                  <div class="da-brand-sub">High-Contrast Neo-Fintech</div>
                 </div>
               </div>
 
-              <div class="setting-row" style="padding:18px 22px;">
-                <div class="brand-inline">
-                  <div class="icon-btn"><i data-lucide="moon" width="18" height="18" style="color:var(--gold-bullion);"></i></div>
-                  <div>
-                    <div class="t-body" style="font-weight:700;">Mode Malam (Dark Theme)</div>
-                    <div class="t-caption">Gunakan palet kontras tinggi #111315 untuk kenyamanan mata</div>
-                  </div>
+              <div class="da-hero-block">
+                <div class="da-eyebrow">
+                  <i data-lucide="shield-check" width="14" height="14" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>KEAMANAN AKUN</span>
                 </div>
-                <div class="switch-track"><div class="switch-thumb"></div></div>
+                <div class="da-recovery-headline">Pulihkan akses<br>ke akunmu.</div>
+                <div class="da-recovery-sub">Verifikasi nomor WhatsApp dan atur sandi baru dalam tiga langkah.</div>
               </div>
 
-              <div class="btn-danger" style="margin-top:auto;">
-                <i data-lucide="log-out" width="16" height="16"></i>
-                <span>Logout dari Akun</span>
+              <div class="da-stepper-list">
+                <div class="da-step active">
+                  <div class="da-step-left">
+                    <div class="da-step-num">01</div>
+                    <div class="da-step-title">Nomor WhatsApp</div>
+                  </div>
+                  <div class="da-step-status">Sedang berlangsung</div>
+                </div>
+                <div class="da-step">
+                  <div class="da-step-left">
+                    <div class="da-step-num">02</div>
+                    <div class="da-step-title">Verifikasi kode</div>
+                  </div>
+                </div>
+                <div class="da-step">
+                  <div class="da-step-left">
+                    <div class="da-step-num">03</div>
+                    <div class="da-step-title">Sandi baru</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="da-right">
+              <div class="da-card">
+                <div class="da-back-btn">
+                  <i data-lucide="chevron-left" width="14" height="14"></i>
+                  <span>Kembali</span>
+                </div>
+
+                <div class="da-progress">
+                  <div class="da-progress-label">LANGKAH 1 DARI 3</div>
+                  <div class="da-progress-bars">
+                    <div class="da-progress-seg active"></div>
+                    <div class="da-progress-seg"></div>
+                    <div class="da-progress-seg"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="da-rec-title">Lupa Sandi</div>
+                  <div class="da-rec-desc">Masukkan nomor WhatsApp yang terdaftar di akun Ini Saku.</div>
+                </div>
+
+                <div class="da-field">
+                  <label class="da-label-strong">Nomor WhatsApp</label>
+                  <div class="da-phone-input">
+                    <i data-lucide="phone" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span class="da-phone-cc">+62</span>
+                    <span class="da-phone-divider"></span>
+                    <span class="da-phone-num">812 3456 5678</span>
+                  </div>
+                </div>
+
+                <div class="da-info-banner">
+                  <i data-lucide="message-circle" width="15" height="15" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>Kode OTP 6 digit akan dikirim ke WhatsApp.</span>
+                </div>
+
+                <div class="da-cta">
+                  <span>Kirim Kode OTP</span>
+                  <i data-lucide="arrow-right" width="16" height="16"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">2. Verifikasi OTP WA - Desktop • 1280×800</div>
+          <div class="frame-desktop-auth">
+            <div class="da-left">
+              <div class="da-brand">
+                <div class="da-brand-icon">
+                  <i data-lucide="wallet" width="20" height="20"></i>
+                </div>
+                <div>
+                  <div class="da-brand-name">Ini Saku</div>
+                  <div class="da-brand-sub">High-Contrast Neo-Fintech</div>
+                </div>
+              </div>
+
+              <div class="da-hero-block">
+                <div class="da-eyebrow">
+                  <i data-lucide="shield-check" width="14" height="14" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>KEAMANAN AKUN</span>
+                </div>
+                <div class="da-recovery-headline">Pulihkan akses<br>ke akunmu.</div>
+                <div class="da-recovery-sub">Verifikasi nomor WhatsApp dan atur sandi baru dalam tiga langkah.</div>
+              </div>
+
+              <div class="da-stepper-list">
+                <div class="da-step done">
+                  <div class="da-step-left">
+                    <div class="da-step-num">
+                      <i data-lucide="check" width="14" height="14" style="color:#A3E635;"></i>
+                    </div>
+                    <div class="da-step-title">Nomor WhatsApp</div>
+                  </div>
+                </div>
+                <div class="da-step active">
+                  <div class="da-step-left">
+                    <div class="da-step-num">02</div>
+                    <div class="da-step-title">Verifikasi kode</div>
+                  </div>
+                  <div class="da-step-status">Sedang berlangsung</div>
+                </div>
+                <div class="da-step">
+                  <div class="da-step-left">
+                    <div class="da-step-num">03</div>
+                    <div class="da-step-title">Sandi baru</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="da-right">
+              <div class="da-card">
+                <div class="da-back-btn">
+                  <i data-lucide="chevron-left" width="14" height="14"></i>
+                  <span>Kembali</span>
+                </div>
+
+                <div class="da-progress">
+                  <div class="da-progress-label">LANGKAH 2 DARI 3</div>
+                  <div class="da-progress-bars">
+                    <div class="da-progress-seg done"></div>
+                    <div class="da-progress-seg active"></div>
+                    <div class="da-progress-seg"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="da-rec-title">Verifikasi OTP WA</div>
+                  <div class="da-rec-desc">Masukkan kode 6 digit yang dikirim ke WhatsApp +62 812-****-5678.</div>
+                </div>
+
+                <div class="da-field">
+                  <label class="da-label-strong">Kode OTP</label>
+                  <div class="da-otp-grid">
+                    <div class="da-otp-box active">
+                      <span class="da-otp-cursor"></span>
+                    </div>
+                    <div class="da-otp-box"><span class="da-otp-dot">•</span></div>
+                    <div class="da-otp-box"><span class="da-otp-dot">•</span></div>
+                    <div class="da-otp-box"><span class="da-otp-dot">•</span></div>
+                    <div class="da-otp-box"><span class="da-otp-dot">•</span></div>
+                    <div class="da-otp-box"><span class="da-otp-dot">•</span></div>
+                  </div>
+                </div>
+
+                <div class="da-otp-meta">
+                  <div class="da-otp-timer">
+                    <i data-lucide="clock" width="14" height="14" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Kirim ulang 00:59</span>
+                  </div>
+                  <span class="da-otp-change">Ubah nomor WA</span>
+                </div>
+
+                <div class="da-cta">
+                  <span>Verifikasi Kode</span>
+                  <i data-lucide="arrow-right" width="16" height="16"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="artboard-wrap">
+          <div class="artboard-label">3. Sandi Baru - Desktop • 1280×800</div>
+          <div class="frame-desktop-auth">
+            <div class="da-left">
+              <div class="da-brand">
+                <div class="da-brand-icon">
+                  <i data-lucide="wallet" width="20" height="20"></i>
+                </div>
+                <div>
+                  <div class="da-brand-name">Ini Saku</div>
+                  <div class="da-brand-sub">High-Contrast Neo-Fintech</div>
+                </div>
+              </div>
+
+              <div class="da-hero-block">
+                <div class="da-eyebrow">
+                  <i data-lucide="shield-check" width="14" height="14" style="color:#FACC15; flex-shrink:0;"></i>
+                  <span>KEAMANAN AKUN</span>
+                </div>
+                <div class="da-recovery-headline">Pulihkan akses<br>ke akunmu.</div>
+                <div class="da-recovery-sub">Verifikasi nomor WhatsApp dan atur sandi baru dalam tiga langkah.</div>
+              </div>
+
+              <div class="da-stepper-list">
+                <div class="da-step done">
+                  <div class="da-step-left">
+                    <div class="da-step-num">
+                      <i data-lucide="check" width="14" height="14" style="color:#A3E635;"></i>
+                    </div>
+                    <div class="da-step-title">Nomor WhatsApp</div>
+                  </div>
+                </div>
+                <div class="da-step done">
+                  <div class="da-step-left">
+                    <div class="da-step-num">
+                      <i data-lucide="check" width="14" height="14" style="color:#A3E635;"></i>
+                    </div>
+                    <div class="da-step-title">Verifikasi kode</div>
+                  </div>
+                </div>
+                <div class="da-step active">
+                  <div class="da-step-left">
+                    <div class="da-step-num">03</div>
+                    <div class="da-step-title">Sandi baru</div>
+                  </div>
+                  <div class="da-step-status">Sedang berlangsung</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="da-right">
+              <div class="da-card">
+                <div class="da-back-btn">
+                  <i data-lucide="chevron-left" width="14" height="14"></i>
+                  <span>Kembali</span>
+                </div>
+
+                <div class="da-progress">
+                  <div class="da-progress-label">LANGKAH 3 DARI 3</div>
+                  <div class="da-progress-bars">
+                    <div class="da-progress-seg done"></div>
+                    <div class="da-progress-seg done"></div>
+                    <div class="da-progress-seg active"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="da-rec-title">Sandi Baru</div>
+                  <div class="da-rec-desc">Buat kata sandi baru untuk kembali masuk ke akunmu.</div>
+                </div>
+
+                <div class="da-field">
+                  <label class="da-label-strong">Kata Sandi Baru</label>
+                  <div class="da-input-rec">
+                    <div class="da-input-left">
+                      <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="da-input-ph">Masukkan kata sandi baru</span>
+                    </div>
+                    <i data-lucide="eye" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="da-field">
+                  <label class="da-label-strong">Konfirmasi</label>
+                  <div class="da-input-rec">
+                    <div class="da-input-left">
+                      <i data-lucide="lock" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                      <span class="da-input-ph">Ulangi kata sandi baru</span>
+                    </div>
+                    <i data-lucide="eye" width="16" height="16" style="color:#94A3B8; flex-shrink:0;"></i>
+                  </div>
+                </div>
+
+                <div class="da-pw-rules">
+                  <div class="da-pw-rules-title">Syarat kata sandi</div>
+                  <div class="da-pw-rule">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 8 karakter</span>
+                  </div>
+                  <div class="da-pw-rule">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 1 huruf besar</span>
+                  </div>
+                  <div class="da-pw-rule">
+                    <i data-lucide="check" width="13" height="13" style="color:#94A3B8; flex-shrink:0;"></i>
+                    <span>Minimal 1 angka</span>
+                  </div>
+                </div>
+
+                <div class="da-cta">
+                  <span>Simpan &amp; Masuk</span>
+                  <i data-lucide="check" width="16" height="16"></i>
+                </div>
               </div>
             </div>
           </div>

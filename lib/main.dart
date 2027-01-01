@@ -41,6 +41,7 @@ class _IniSakuAppState extends State<IniSakuApp> {
   late final AuthProvider _authProvider;
   late final FinanceProvider _financeProvider;
   late final CurrencyProvider _currencyProvider;
+  String? _lastSyncedEmail;
 
   @override
   void initState() {
@@ -57,7 +58,10 @@ class _IniSakuAppState extends State<IniSakuApp> {
   }
 
   void _syncUserFinanceData() {
-    _financeProvider.loadForUser(_authProvider.currentUser?.email);
+    final nextEmail = _authProvider.currentUser?.email.toLowerCase();
+    if (_lastSyncedEmail == nextEmail) return;
+    _lastSyncedEmail = nextEmail;
+    _financeProvider.loadForUser(nextEmail);
   }
 
   @override

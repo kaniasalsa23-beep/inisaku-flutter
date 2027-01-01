@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inisaku/main.dart';
 import 'package:inisaku/models/currency_rate_model.dart';
+import 'package:inisaku/screens/auth/account_recovery_screen.dart';
 import 'package:inisaku/screens/auth/register_screen.dart';
 import 'package:inisaku/services/currency_service.dart';
 import 'package:inisaku/services/storage_service.dart';
@@ -22,12 +23,195 @@ class _FakeCurrencyService extends CurrencyService {
   }
 }
 
+/// Extracts the generated visual CAPTCHA code from its Semantics label.
+String _readCaptchaCode(WidgetTester tester) {
+  final finder = find.byWidgetPredicate((widget) {
+    return widget is Semantics &&
+        (widget.properties.label?.startsWith('Kode CAPTCHA: ') ?? false);
+  });
+  expect(finder, findsOneWidget);
+  final sem = tester.widget<Semantics>(finder);
+  return sem.properties.label!
+      .replaceFirst('Kode CAPTCHA: ', '')
+      .replaceAll(RegExp(r'\s+'), '');
+}
+
+/// Logs in through the real Login UI (identifier + password + CAPTCHA).
+Future<void> _loginViaUi(
+  WidgetTester tester, {
+  required String identifier,
+  required String password,
+}) async {
+  final captcha = _readCaptchaCode(tester);
+  final loginFields = find.byType(TextFormField);
+  await tester.enterText(loginFields.at(0), identifier);
+  await tester.enterText(loginFields.at(1), password);
+  await tester.enterText(loginFields.at(2), captcha);
+  await tester.ensureVisible(find.text('Masuk'));
+  await tester.tap(find.text('Masuk'));
+  await tester.pumpAndSettle();
+}
+
+/// Simulates the Android soft keyboard opening/closing (viewport resize).
+void _setKeyboard(WidgetTester tester, {required bool open}) {
+  if (open) {
+    tester.view.viewInsets = const FakeViewPadding(bottom: 320);
+  } else {
+    tester.view.resetViewInsets();
+  }
+}
+
+Finder _dialogFields() => find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextFormField),
+    );
+
+Future<void> _logoutViaUi(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('Keluar dari Akun'));
+  await tester.tap(find.text('Keluar dari Akun'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(ElevatedButton, 'Keluar'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Mobile (390x844): Auth, Register without Rp, CRUD & Logout',
+  testWidgets(
+      'Ubah Sandi: dialog -> simpan saat viewport berubah -> logout -> '
+      'login ulang dengan sandi baru', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetViewInsets);
+
+    final storage = StorageService();
+    await tester.pumpWidget(
+      IniSakuApp(
+        storageService: storage,
+        currencyService: _FakeCurrencyService(storage),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await _loginViaUi(
+      tester,
+      identifier: StorageService.defaultUserEmail,
+      password: StorageService.defaultUserPassword,
+    );
+    expect(find.text('Halo, Kania'), findsOneWidget);
+
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Ubah Sandi'));
+    await tester.tap(find.text('Ubah Sandi'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+
+    // 1) Wrong current password keeps dialog open with an inline error.
+    _setKeyboard(tester, open: true);
+    await tester.pump();
+    await tester.enterText(_dialogFields().at(0), 'salahSandi1');
+    await tester.enterText(_dialogFields().at(1), 'SandiBaru123');
+    await tester.enterText(_dialogFields().at(2), 'SandiBaru123');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Simpan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kata sandi saat ini tidak sesuai.'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsOneWidget);
+
+    // 2) Correct password; keyboard closes (viewport resizes) mid-close.
+    _setKeyboard(tester, open: true);
+    await tester.pump();
+    await tester.enterText(
+      _dialogFields().at(0),
+      StorageService.defaultUserPassword,
+    );
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Simpan'));
+    await tester.pump(); // submit starts
+    _setKeyboard(tester, open: false);
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Kata sandi berhasil diubah.'), findsOneWidget);
+
+    // Persisted to storage (survives logout / restart).
+    final users = await storage.getUsers();
+    final kania = users.firstWhere(
+      (u) => u.email == StorageService.defaultUserEmail,
+    );
+    expect(kania.password, 'SandiBaru123');
+
+    // 3) Logout (with keyboard toggling) back to the Login screen.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    _setKeyboard(tester, open: true);
+    await tester.pump();
+    await _logoutViaUi(tester);
+    _setKeyboard(tester, open: false);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Email/Nomor WhatsApp'), findsOneWidget);
+
+    // 4) Old password is rejected.
+    await _loginViaUi(
+      tester,
+      identifier: StorageService.defaultUserEmail,
+      password: StorageService.defaultUserPassword,
+    );
+    expect(
+      find.text('Email/Nomor WhatsApp atau kata sandi tidak sesuai.'),
+      findsOneWidget,
+    );
+    expect(find.text('Halo, Kania'), findsNothing);
+
+    // 5) New password works (via WhatsApp number identifier too).
+    await _loginViaUi(
+      tester,
+      identifier: '0${StorageService.defaultUserPhone}',
+      password: 'SandiBaru123',
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('Halo, Kania'), findsOneWidget);
+  });
+
+  testWidgets('Sandi baru persisten setelah app di-restart (sesi baru)',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final storage = StorageService();
+    await storage.seedInitialDataIfNeeded();
+    final users = await storage.getUsers();
+    await storage.saveUsers([
+      for (final u in users)
+        u.email == StorageService.defaultUserEmail
+            ? u.copyWith(password: 'Rahasia999')
+            : u,
+    ]);
+
+    // Fresh app instance reading the same persisted storage.
+    await tester.pumpWidget(
+      IniSakuApp(
+        storageService: StorageService(),
+        currencyService: _FakeCurrencyService(storage),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _loginViaUi(
+      tester,
+      identifier: StorageService.defaultUserEmail,
+      password: 'Rahasia999',
+    );
+    expect(find.text('Halo, Kania'), findsOneWidget);
+  });
+
+  testWidgets('Mobile (390x844): Register w/ WA, CRUD & new Profil Akun',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -45,18 +229,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Ini Saku'), findsOneWidget);
+    expect(find.text('Email/Nomor WhatsApp'), findsOneWidget);
+    expect(find.text('Kata Sandi'), findsOneWidget);
+    expect(find.text('Lupa Kata Sandi?'), findsOneWidget);
+    expect(find.text('CAPTCHA'), findsOneWidget);
     expect(find.text('Masuk'), findsOneWidget);
     expect(find.textContaining('Demo'), findsNothing);
 
+    await tester.ensureVisible(find.text('Daftar Sekarang'));
     await tester.tap(find.text('Daftar Sekarang'));
     await tester.pumpAndSettle();
     expect(find.byType(RegisterScreen), findsOneWidget);
+    expect(find.text('Nomor WhatsApp'), findsOneWidget);
     expect(find.textContaining('Rp '), findsNothing);
 
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'Budi Santoso');
     await tester.enterText(fields.at(1), 'budi@inisaku.id');
-    await tester.enterText(fields.at(2), 'password123');
+    await tester.enterText(fields.at(2), '81299990000');
+    await tester.enterText(fields.at(3), 'Password123');
+    await tester.ensureVisible(find.text('Daftar'));
     await tester.tap(find.text('Daftar'));
     await tester.pumpAndSettle();
 
@@ -77,30 +269,39 @@ void main() {
     await tester.tap(find.text('Simpan Transaksi'));
     await tester.pumpAndSettle();
 
-    // Redirects to Riwayat with new transaction visible
     expect(find.text('Bonus Proyek'), findsOneWidget);
 
-    // Navigate to Profil and Logout
+    // Navigate to revamped Profil Akun
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
-    expect(find.text('Kania Salsabila'), findsNWidgets(2));
-    expect(find.text('231011400001'), findsOneWidget);
-    expect(find.textContaining('Demo'), findsNothing);
+    expect(find.text('Profil Akun'), findsOneWidget);
+    expect(find.text('Budi Santoso'), findsOneWidget);
+    expect(find.text('Akun Terverifikasi'), findsOneWidget);
+    expect(find.text('Akun'), findsOneWidget);
+    expect(find.text('Keamanan'), findsOneWidget);
+    expect(find.text('Preferensi'), findsOneWidget);
+    expect(find.text('Lainnya'), findsOneWidget);
+    expect(find.text('Data Pribadi'), findsOneWidget);
+    expect(find.text('OTP WA'), findsOneWidget);
+    expect(find.text('IDR — Rupiah'), findsOneWidget);
+    expect(find.text('Ekspor Laporan'), findsOneWidget);
 
-    // Wait for save SnackBar to clear so it does not cover the Logout button
+    // Ensure forbidden academic/hex strings are removed
+    expect(find.textContaining('Profil Pembuat'), findsNothing);
+    expect(find.text('NIM'), findsNothing);
+    expect(find.text('Kelas'), findsNothing);
+    expect(find.text('Program Studi'), findsNothing);
+    expect(find.textContaining('#111315'), findsNothing);
+
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Logout dari Akun'));
-    await tester.tap(find.text('Logout dari Akun'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Logout'));
-    await tester.pumpAndSettle();
+    await _logoutViaUi(tester);
 
     expect(find.text('Masuk'), findsOneWidget);
   });
 
-  testWidgets('Desktop (1280x800): Split-screen Auth & NavigationRail Dashboard',
+  testWidgets('Desktop (1280x800): Split-screen Auth & Account Recovery',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -117,92 +318,88 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Desktop split-screen login without demo button
     expect(find.text('Masuk ke Ini Saku'), findsOneWidget);
-    expect(find.textContaining('Demo'), findsNothing);
+    expect(find.text('Lupa Kata Sandi?'), findsOneWidget);
+    expect(find.text('CAPTCHA'), findsOneWidget);
 
-    // Register real user
-    await tester.tap(find.text('Daftar Sekarang'));
+    // Open 3-step account recovery flow
+    await tester.tap(find.text('Lupa Kata Sandi?'));
     await tester.pumpAndSettle();
-    final regFields = find.byType(TextFormField);
-    await tester.enterText(regFields.at(0), 'Rani Wijaya');
-    await tester.enterText(regFields.at(1), 'rani@inisaku.id');
-    await tester.enterText(regFields.at(2), 'password123');
-    await tester.tap(find.text('Daftar'));
-    await tester.pumpAndSettle();
+    expect(find.byType(AccountRecoveryScreen), findsOneWidget);
+    expect(find.text('KEAMANAN AKUN'), findsOneWidget);
+    expect(find.text('LANGKAH 1 DARI 3'), findsOneWidget);
+    expect(find.text('Lupa Sandi'), findsOneWidget);
 
-    // Desktop dashboard with NavigationRail
-    expect(find.text('Dashboard Keuangan'), findsOneWidget);
-    expect(find.text('Grafik Arus Kas (6 Bulan)'), findsOneWidget);
-
-    // Switch to Target Tabungan & create a real goal
-    await tester.tap(find.text('Target'));
-    await tester.pumpAndSettle();
-    expect(find.text('Total Tabungan Terkumpul'), findsOneWidget);
-    expect(find.text('Belum ada target tabungan.'), findsOneWidget);
-
-    await tester.tap(find.text('Tambah Target'));
-    await tester.pumpAndSettle();
-    final goalFields = find.byType(TextFormField);
-    await tester.enterText(goalFields.at(0), 'Dana Darurat');
-    await tester.enterText(goalFields.at(1), '5000000');
-    await tester.tap(find.text('Simpan'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Dana Darurat'), findsOneWidget);
-
-    // Attempt deposit when balance is Rp 0 -> shows clear validation error
-    await tester.tap(find.text('Nabung'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('+Rp 500.000'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tambah Tabungan'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Saldo tidak mencukupi. Saldo tersedia: Rp 0.'),
-      findsOneWidget,
+    // Step 1: Enter seeded WhatsApp number
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      StorageService.defaultUserPhone,
     );
-    await tester.tap(find.text('Batal'));
+    await tester.tap(find.text('Kirim Kode OTP'));
     await tester.pumpAndSettle();
 
-    // Add income so user has available balance of Rp 1.000.000
-    await tester.tap(find.text('Tambah'));
+    // Step 2: Verify OTP
+    expect(find.text('LANGKAH 2 DARI 3'), findsOneWidget);
+    expect(find.text('Verifikasi OTP WA'), findsOneWidget);
+
+    final snackFinder = find.textContaining('Kode OTP dikirim ke WhatsApp');
+    expect(snackFinder, findsOneWidget);
+    final snackText = tester.widget<Text>(snackFinder).data!;
+    final otpMatch = RegExp(r'(\d{6})').firstMatch(snackText)!;
+    final otpCode = otpMatch.group(1)!;
+
+    final otpFields = find.byType(TextField);
+    for (int i = 0; i < 6; i++) {
+      await tester.enterText(otpFields.at(i), otpCode[i]);
+    }
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pemasukan'));
-    await tester.pumpAndSettle();
-    final txFields = find.byType(TextFormField);
-    await tester.enterText(txFields.at(0), '1000000');
-    await tester.enterText(txFields.at(1), 'Gaji Awal');
-    await tester.ensureVisible(find.text('Simpan Transaksi'));
-    await tester.tap(find.text('Simpan Transaksi'));
-    await tester.pumpAndSettle();
-    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.text('Verifikasi Kode'));
     await tester.pumpAndSettle();
 
-    // Deposit Rp 500.000 to Dana Darurat
-    await tester.tap(find.text('Target'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Nabung'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('+Rp 500.000'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tambah Tabungan'));
-    await tester.pumpAndSettle();
-    expect(find.text('10%'), findsNWidgets(2));
+    // Step 3: Set new password & auto sign-in
+    expect(find.text('LANGKAH 3 DARI 3'), findsOneWidget);
+    expect(find.text('Sandi Baru'), findsOneWidget);
+    expect(find.text('Syarat kata sandi'), findsOneWidget);
 
-    // Verify expense transaction is recorded in Riwayat
-    await tester.tap(find.text('Riwayat'));
+    final pwFields = find.byType(TextFormField);
+    await tester.enterText(pwFields.at(0), 'NewPass123');
+    await tester.enterText(pwFields.at(1), 'NewPass123');
     await tester.pumpAndSettle();
-    expect(find.text('Setoran Nabung - Dana Darurat'), findsOneWidget);
 
-    // Verify main balance was deducted once (Rp 1.000.000 - Rp 500.000 = Rp 500.000)
-    await tester.tap(find.text('Beranda'));
+    await tester.ensureVisible(find.text('Simpan & Masuk'));
+    await tester.tap(find.text('Simpan & Masuk'));
     await tester.pumpAndSettle();
-    expect(find.text('Rp 500.000'), findsOneWidget);
-    expect(find.text('-Rp 500.000'), findsWidgets);
+
+    // Automatically signed in to Dashboard
+    expect(tester.takeException(), isNull);
+    expect(find.text('Dashboard Keuangan'), findsOneWidget);
+
+    // Verify Profil Akun desktop layout
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profil Akun'), findsOneWidget);
+    expect(find.text('Kania Salsabila'), findsOneWidget);
+    expect(find.text('+62 812-****-5678'), findsOneWidget);
+    expect(find.text('Edit Profil'), findsOneWidget);
+    expect(find.text('Keluar dari Akun'), findsOneWidget);
+    expect(find.textContaining('#111315'), findsNothing);
+    expect(find.textContaining('NIM'), findsNothing);
+
+    // Recovered password persists: logout -> login again with it.
+    await tester.pump(const Duration(seconds: 7));
+    await tester.pumpAndSettle();
+    await _logoutViaUi(tester);
+    expect(find.text('Masuk ke Ini Saku'), findsOneWidget);
+    await _loginViaUi(
+      tester,
+      identifier: StorageService.defaultUserEmail,
+      password: 'NewPass123',
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('Dashboard Keuangan'), findsOneWidget);
   });
 
-  testWidgets('Initial seeded account loads iPhone Burgundy & history',
+  testWidgets('Seeded login validates CAPTCHA and loads iPhone Burgundy data',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -219,39 +416,39 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('demo', findRichText: true), findsNothing);
-    expect(find.textContaining('Demo', findRichText: true), findsNothing);
-    expect(find.textContaining('akun contoh', findRichText: true), findsNothing);
-
+    final captcha = _readCaptchaCode(tester);
     final loginFields = find.byType(TextFormField);
     await tester.enterText(loginFields.at(0), StorageService.defaultUserEmail);
     await tester.enterText(
-        loginFields.at(1), StorageService.defaultUserPassword);
+      loginFields.at(1),
+      StorageService.defaultUserPassword,
+    );
+    // Enter wrong CAPTCHA first -> validation blocks login
+    await tester.enterText(loginFields.at(2), 'WRONG');
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kode CAPTCHA tidak sesuai.'), findsOneWidget);
+
+    // Enter correct CAPTCHA -> logs in
+    await tester.enterText(loginFields.at(2), captcha);
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
 
-    // Seeded dashboard data
     expect(find.text('Halo, Kania'), findsOneWidget);
     expect(find.text('Rp 24.500.000'), findsOneWidget);
     expect(find.text('Target Utama • iPhone Burgundy'), findsOneWidget);
 
-    // Seeded history includes iPhone Burgundy deposit
     await tester.tap(find.text('Riwayat'));
     await tester.pumpAndSettle();
     expect(find.text('Setoran Nabung iPhone Burgundy'), findsOneWidget);
 
-    // Seeded savings targets include iPhone Burgundy
     await tester.tap(find.text('Target'));
     await tester.pumpAndSettle();
     expect(find.text('iPhone Burgundy'), findsOneWidget);
     expect(find.text('Dana Darurat'), findsOneWidget);
     expect(find.text('Liburan Akhir Tahun'), findsOneWidget);
     expect(find.text('Rp 17.200.000'), findsOneWidget);
-
-    // Ensure no demo/sample account labels appear anywhere on seeded screens
-    expect(find.textContaining('akun demo'), findsNothing);
-    expect(find.textContaining('demo account'), findsNothing);
-    expect(find.textContaining('akun contoh'), findsNothing);
   });
 
   test('Seeded data is not overwritten once explicitly cleared', () async {

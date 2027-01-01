@@ -4,6 +4,7 @@ import '../../models/transaction_model.dart';
 import '../../providers/finance_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/formatters.dart';
+import '../../utils/safe_dialog.dart';
 import '../../widgets/transaction_item_card.dart';
 import '../../widgets/wallet_badge.dart';
 import '../transaction_form/transaction_form_screen.dart';
@@ -50,8 +51,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Future<void> _confirmDelete(TransactionModel tx) async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final c = context.sakuColors;
-    final confirmed = await showDialog<bool>(
+    final finance = context.read<FinanceProvider>();
+    final confirmed = await showSafeDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: c.card,
@@ -85,8 +88,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       ),
     );
 
-    if (confirmed == true && mounted) {
-      await context.read<FinanceProvider>().deleteTransaction(tx.id);
+    if (confirmed == true) {
+      await finance.deleteTransaction(tx.id);
     }
   }
 

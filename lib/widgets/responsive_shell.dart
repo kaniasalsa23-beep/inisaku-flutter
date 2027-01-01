@@ -97,7 +97,7 @@ class _DesktopSidebarRail extends StatelessWidget {
     return Container(
       width: 230,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.sidebar,
         border: Border(right: BorderSide(color: c.border)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 28),
@@ -175,10 +175,10 @@ class _DesktopSidebarRail extends StatelessWidget {
           ),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: c.bg,
-              borderRadius: BorderRadius.circular(AppRadius.card),
+              color: c.inner,
+              borderRadius: BorderRadius.circular(AppRadius.control),
               border: Border.all(color: c.border),
             ),
             child: Column(

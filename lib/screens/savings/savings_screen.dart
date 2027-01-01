@@ -5,6 +5,7 @@ import '../../models/savings_goal_model.dart';
 import '../../providers/finance_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/formatters.dart';
+import '../../utils/safe_dialog.dart';
 import '../../widgets/savings_goal_card.dart';
 import '../../widgets/savings_growth_chart.dart';
 
@@ -15,279 +16,10 @@ class SavingsScreen extends StatelessWidget {
     BuildContext context, {
     SavingsGoalModel? existing,
   }) async {
-    final c = context.sakuColors;
-    final formKey = GlobalKey<FormState>();
-    final titleCtrl = TextEditingController(text: existing?.title ?? '');
-    final targetCtrl = TextEditingController(
-      text: existing != null ? existing.targetAmount.round().toString() : '',
-    );
-    final savedCtrl = TextEditingController(
-      text: existing != null ? existing.savedAmount.round().toString() : '0',
-    );
-    String selectedIcon = existing?.iconKey ?? 'laptop';
-    DateTime targetDate = existing?.targetDate ??
-        DateTime(DateTime.now().year + 1, DateTime.now().month, 1);
-
-    const iconChoices = [
-      ('laptop', 'Laptop'),
-      ('shield', 'Darurat'),
-      ('plane', 'Liburan'),
-      ('home', 'Rumah'),
-      ('car', 'Kendaraan'),
-      ('school', 'Pendidikan'),
-    ];
-
-    await showDialog<void>(
+    FocusManager.instance.primaryFocus?.unfocus();
+    await showSafeDialog<bool>(
       context: context,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setModalState) {
-            return AlertDialog(
-              backgroundColor: c.card,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                side: BorderSide(color: c.border),
-              ),
-              title: Text(
-                existing == null ? 'Tambah Target Tabungan' : 'Edit Target Tabungan',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: c.text,
-                ),
-              ),
-              content: SizedBox(
-                width: 400,
-                child: Form(
-                  key: formKey,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Nama Target',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: c.sub,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: titleCtrl,
-                          decoration: const InputDecoration(
-                            hintText: 'Contoh: Beli Laptop',
-                          ),
-                          validator: (v) => (v?.trim().isEmpty ?? true)
-                              ? 'Nama target wajib diisi.'
-                              : null,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Nominal Target (Rp)',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: c.sub,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: targetCtrl,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          decoration: const InputDecoration(
-                            prefixText: 'Rp ',
-                            hintText: '12000000',
-                          ),
-                          validator: (v) {
-                            final numVal = double.tryParse(v ?? '') ?? 0;
-                            if (numVal <= 0) {
-                              return 'Nominal target harus lebih dari 0.';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Saldo Awal Terkumpul (Rp)',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: c.sub,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: savedCtrl,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          decoration: const InputDecoration(
-                            prefixText: 'Rp ',
-                            hintText: '0',
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Target Tercapai',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: c.sub,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        InkWell(
-                          onTap: () async {
-                            final picked = await showDatePicker(
-                              context: ctx,
-                              initialDate: targetDate,
-                              firstDate: DateTime(2024),
-                              lastDate: DateTime(2035),
-                            );
-                            if (picked != null) {
-                              setModalState(() => targetDate = picked);
-                            }
-                          },
-                          borderRadius: BorderRadius.circular(AppRadius.control),
-                          child: Container(
-                            height: 44,
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            decoration: BoxDecoration(
-                              color: c.bg,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.control),
-                              border: Border.all(color: c.border),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  AppFormatters.formatMonthYearShort(targetDate),
-                                  style: TextStyle(color: c.text, fontSize: 13.5),
-                                ),
-                                Icon(Icons.calendar_today_outlined,
-                                    size: 16, color: c.sub),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Ikon',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: c.sub,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: iconChoices.map((pair) {
-                            final key = pair.$1;
-                            final label = pair.$2;
-                            final active = selectedIcon == key;
-                            return InkWell(
-                              onTap: () =>
-                                  setModalState(() => selectedIcon = key),
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.pill),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: active ? AppColors.dollarLime : c.bg,
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadius.pill),
-                                  border: Border.all(
-                                    color: active
-                                        ? AppColors.dollarLime
-                                        : c.border,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      goalIconFor(key),
-                                      size: 14,
-                                      color:
-                                          active ? AppColors.darkBg : c.sub,
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      label,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w600,
-                                        color:
-                                            active ? AppColors.darkBg : c.sub,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text('Batal', style: TextStyle(color: c.sub)),
-                ),
-                ElevatedButton(
-                  onPressed: () async {
-                    if (!(formKey.currentState?.validate() ?? false)) return;
-                    final targetAmt =
-                        double.tryParse(targetCtrl.text) ?? 0;
-                    final savedAmt =
-                        double.tryParse(savedCtrl.text) ?? 0;
-                    final finance = context.read<FinanceProvider>();
-                    final goal = SavingsGoalModel(
-                      id: existing?.id ??
-                          'goal_${DateTime.now().microsecondsSinceEpoch}',
-                      title: titleCtrl.text.trim(),
-                      targetAmount: targetAmt,
-                      savedAmount: savedAmt,
-                      targetDate: targetDate,
-                      iconKey: selectedIcon,
-                    );
-                    if (existing == null) {
-                      await finance.addSavingsGoal(goal);
-                    } else {
-                      await finance.updateSavingsGoal(goal);
-                    }
-                    if (ctx.mounted) Navigator.of(ctx).pop();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.dollarLime,
-                    foregroundColor: AppColors.darkBg,
-                    elevation: 0,
-                  ),
-                  child: const Text(
-                    'Simpan',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
+      builder: (_) => _GoalFormDialog(existing: existing),
     );
   }
 
@@ -295,178 +27,33 @@ class SavingsScreen extends StatelessWidget {
     BuildContext context,
     SavingsGoalModel goal,
   ) async {
-    final c = context.sakuColors;
-    final finance = context.read<FinanceProvider>();
-    final availableBalance = finance.totalBalance;
-    final amountCtrl = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-    const presets = [50000, 100000, 250000, 500000];
-    String? submitError;
-
-    await showDialog<void>(
+    FocusManager.instance.primaryFocus?.unfocus();
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final depositedAmount = await showSafeDialog<double>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          backgroundColor: c.card,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            side: BorderSide(color: c.border),
-          ),
-          title: Text(
-            '+ Nabung • ${goal.title}',
-            style: TextStyle(
-              fontSize: 16.5,
-              fontWeight: FontWeight.w700,
-              color: c.text,
-            ),
-          ),
-          content: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Terkumpul ${AppFormatters.formatRupiah(goal.savedAmount)} dari ${AppFormatters.formatRupiah(goal.targetAmount)}',
-                  style: AppTheme.tabular(
-                    TextStyle(fontSize: 12.5, color: c.sub),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Saldo tersedia: ${AppFormatters.formatRupiah(availableBalance)}',
-                  style: AppTheme.tabular(
-                    TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: availableBalance > 0 ? c.income : c.expense,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: amountCtrl,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  onChanged: (_) {
-                    if (submitError != null) {
-                      setDialogState(() => submitError = null);
-                    }
-                  },
-                  decoration: const InputDecoration(
-                    prefixText: 'Rp ',
-                    hintText: 'Masukkan nominal setoran',
-                    errorMaxLines: 2,
-                  ),
-                  validator: (v) {
-                    final amt = double.tryParse(v ?? '') ?? 0;
-                    if (amt <= 0) return 'Nominal harus lebih dari 0.';
-                    final latestBalance = finance.totalBalance;
-                    if (amt > latestBalance) {
-                      return 'Saldo tidak mencukupi. Saldo tersedia: ${AppFormatters.formatRupiah(latestBalance)}.';
-                    }
-                    return null;
-                  },
-                ),
-                if (submitError != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    submitError!,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.expenseRed,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: presets.map((val) {
-                    return InkWell(
-                      onTap: () {
-                        amountCtrl.text = val.toString();
-                        if (submitError != null) {
-                          setDialogState(() => submitError = null);
-                        }
-                      },
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: c.bg,
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                          border: Border.all(color: c.border),
-                        ),
-                        child: Text(
-                          '+${AppFormatters.formatRupiah(val.toDouble())}',
-                          style: AppTheme.tabular(
-                            TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: c.income,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('Batal', style: TextStyle(color: c.sub)),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                if (!(formKey.currentState?.validate() ?? false)) return;
-                final amt = double.tryParse(amountCtrl.text) ?? 0;
-                final error = await finance.depositToGoal(goal.id, amt);
-                if (!ctx.mounted) return;
-                if (error != null) {
-                  setDialogState(() => submitError = error);
-                  return;
-                }
-                Navigator.of(ctx).pop();
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'Setoran ${AppFormatters.formatRupiah(amt)} ke ${goal.title} berhasil dicatat.',
-                    ),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.dollarLime,
-                foregroundColor: AppColors.darkBg,
-                elevation: 0,
-              ),
-              child: const Text(
-                'Tambah Tabungan',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => _DepositDialog(goal: goal),
     );
+    if (depositedAmount != null && messenger != null) {
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Setoran ${AppFormatters.formatRupiah(depositedAmount)} ke ${goal.title} berhasil dicatat.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   Future<void> _confirmDeleteGoal(
     BuildContext context,
     SavingsGoalModel goal,
   ) async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final c = context.sakuColors;
-    final confirmed = await showDialog<bool>(
+    final finance = context.read<FinanceProvider>();
+    final confirmed = await showSafeDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: c.card,
@@ -499,8 +86,8 @@ class SavingsScreen extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed == true && context.mounted) {
-      await context.read<FinanceProvider>().deleteSavingsGoal(goal.id);
+    if (confirmed == true) {
+      await finance.deleteSavingsGoal(goal.id);
     }
   }
 
@@ -661,6 +248,513 @@ class SavingsScreen extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _GoalFormDialog extends StatefulWidget {
+  final SavingsGoalModel? existing;
+
+  const _GoalFormDialog({this.existing});
+
+  @override
+  State<_GoalFormDialog> createState() => _GoalFormDialogState();
+}
+
+class _GoalFormDialogState extends State<_GoalFormDialog> {
+  static const _iconChoices = [
+    ('laptop', 'Laptop'),
+    ('shield', 'Darurat'),
+    ('plane', 'Liburan'),
+    ('home', 'Rumah'),
+    ('car', 'Kendaraan'),
+    ('school', 'Pendidikan'),
+  ];
+
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _titleCtrl;
+  late final TextEditingController _targetCtrl;
+  late final TextEditingController _savedCtrl;
+  late String _selectedIcon;
+  late DateTime _targetDate;
+  bool _submitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existing;
+    _titleCtrl = TextEditingController(text: existing?.title ?? '');
+    _targetCtrl = TextEditingController(
+      text: existing != null ? existing.targetAmount.round().toString() : '',
+    );
+    _savedCtrl = TextEditingController(
+      text: existing != null ? existing.savedAmount.round().toString() : '0',
+    );
+    _selectedIcon = existing?.iconKey ?? 'laptop';
+    _targetDate = existing?.targetDate ??
+        DateTime(DateTime.now().year + 1, DateTime.now().month, 1);
+  }
+
+  @override
+  void dispose() {
+    _titleCtrl.dispose();
+    _targetCtrl.dispose();
+    _savedCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_submitting) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() => _submitting = true);
+    final existing = widget.existing;
+    final targetAmt = double.tryParse(_targetCtrl.text) ?? 0;
+    final savedAmt = double.tryParse(_savedCtrl.text) ?? 0;
+    final finance = context.read<FinanceProvider>();
+    final goal = SavingsGoalModel(
+      id: existing?.id ?? 'goal_${DateTime.now().microsecondsSinceEpoch}',
+      title: _titleCtrl.text.trim(),
+      targetAmount: targetAmt,
+      savedAmount: savedAmt,
+      targetDate: _targetDate,
+      iconKey: _selectedIcon,
+    );
+    if (existing == null) {
+      await finance.addSavingsGoal(goal);
+    } else {
+      await finance.updateSavingsGoal(goal);
+    }
+    if (!mounted) return;
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sakuColors;
+    final existing = widget.existing;
+
+    return AlertDialog(
+      backgroundColor: c.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: BorderSide(color: c.border),
+      ),
+      title: Text(
+        existing == null ? 'Tambah Target Tabungan' : 'Edit Target Tabungan',
+        style: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+          color: c.text,
+        ),
+      ),
+      content: SizedBox(
+        width: 400,
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Nama Target',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: c.sub,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _titleCtrl,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    hintText: 'Contoh: Beli Laptop',
+                  ),
+                  validator: (v) => (v?.trim().isEmpty ?? true)
+                      ? 'Nama target wajib diisi.'
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Nominal Target (Rp)',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: c.sub,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _targetCtrl,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    prefixText: 'Rp ',
+                    hintText: '12000000',
+                  ),
+                  validator: (v) {
+                    final numVal = double.tryParse(v ?? '') ?? 0;
+                    if (numVal <= 0) {
+                      return 'Nominal target harus lebih dari 0.';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Saldo Awal Terkumpul (Rp)',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: c.sub,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _savedCtrl,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    prefixText: 'Rp ',
+                    hintText: '0',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Target Tercapai',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: c.sub,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                InkWell(
+                  onTap: () async {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: _targetDate,
+                      firstDate: DateTime(2024),
+                      lastDate: DateTime(2035),
+                    );
+                    if (picked != null && mounted) {
+                      setState(() => _targetDate = picked);
+                    }
+                  },
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  child: Container(
+                    height: 44,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: c.bg,
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      border: Border.all(color: c.border),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          AppFormatters.formatMonthYearShort(_targetDate),
+                          style: TextStyle(color: c.text, fontSize: 13.5),
+                        ),
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 16,
+                          color: c.sub,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Ikon',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: c.sub,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _iconChoices.map((pair) {
+                    final key = pair.$1;
+                    final label = pair.$2;
+                    final active = _selectedIcon == key;
+                    return InkWell(
+                      onTap: () => setState(() => _selectedIcon = key),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: active ? AppColors.dollarLime : c.bg,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                          border: Border.all(
+                            color: active ? AppColors.dollarLime : c.border,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              goalIconFor(key),
+                              size: 14,
+                              color: active ? AppColors.darkBg : c.sub,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              label,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                color: active ? AppColors.darkBg : c.sub,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _submitting
+              ? null
+              : () {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  Navigator.of(context).pop(false);
+                },
+          child: Text('Batal', style: TextStyle(color: c.sub)),
+        ),
+        ElevatedButton(
+          onPressed: _submitting ? null : _submit,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.dollarLime,
+            foregroundColor: AppColors.darkBg,
+            elevation: 0,
+          ),
+          child: const Text(
+            'Simpan',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DepositDialog extends StatefulWidget {
+  final SavingsGoalModel goal;
+
+  const _DepositDialog({required this.goal});
+
+  @override
+  State<_DepositDialog> createState() => _DepositDialogState();
+}
+
+class _DepositDialogState extends State<_DepositDialog> {
+  static const _presets = [50000, 100000, 250000, 500000];
+
+  final _formKey = GlobalKey<FormState>();
+  final _amountCtrl = TextEditingController();
+  bool _submitting = false;
+  String? _submitError;
+
+  @override
+  void dispose() {
+    _amountCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_submitting) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() {
+      _submitting = true;
+      _submitError = null;
+    });
+
+    final amt = double.tryParse(_amountCtrl.text) ?? 0;
+    final finance = context.read<FinanceProvider>();
+    final error = await finance.depositToGoal(widget.goal.id, amt);
+
+    if (!mounted) return;
+    if (error != null) {
+      setState(() {
+        _submitting = false;
+        _submitError = error;
+      });
+      return;
+    }
+
+    Navigator.of(context).pop(amt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sakuColors;
+    final finance = context.watch<FinanceProvider>();
+    final availableBalance = finance.totalBalance;
+
+    return AlertDialog(
+      backgroundColor: c.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: BorderSide(color: c.border),
+      ),
+      title: Text(
+        '+ Nabung • ${widget.goal.title}',
+        style: TextStyle(
+          fontSize: 16.5,
+          fontWeight: FontWeight.w700,
+          color: c.text,
+        ),
+      ),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Terkumpul ${AppFormatters.formatRupiah(widget.goal.savedAmount)} dari ${AppFormatters.formatRupiah(widget.goal.targetAmount)}',
+                style: AppTheme.tabular(
+                  TextStyle(fontSize: 12.5, color: c.sub),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Saldo tersedia: ${AppFormatters.formatRupiah(availableBalance)}',
+                style: AppTheme.tabular(
+                  TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: availableBalance > 0 ? c.income : c.expense,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _amountCtrl,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _submit(),
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onChanged: (_) {
+                  if (_submitError != null) {
+                    setState(() => _submitError = null);
+                  }
+                },
+                decoration: const InputDecoration(
+                  prefixText: 'Rp ',
+                  hintText: 'Masukkan nominal setoran',
+                  errorMaxLines: 2,
+                ),
+                validator: (v) {
+                  final amt = double.tryParse(v ?? '') ?? 0;
+                  if (amt <= 0) return 'Nominal harus lebih dari 0.';
+                  final latestBalance =
+                      context.read<FinanceProvider>().totalBalance;
+                  if (amt > latestBalance) {
+                    return 'Saldo tidak mencukupi. Saldo tersedia: ${AppFormatters.formatRupiah(latestBalance)}.';
+                  }
+                  return null;
+                },
+              ),
+              if (_submitError != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _submitError!,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.expenseRed,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _presets.map((val) {
+                  return InkWell(
+                    onTap: () {
+                      _amountCtrl.text = val.toString();
+                      if (_submitError != null) {
+                        setState(() => _submitError = null);
+                      }
+                    },
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: c.bg,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        border: Border.all(color: c.border),
+                      ),
+                      child: Text(
+                        '+${AppFormatters.formatRupiah(val.toDouble())}',
+                        style: AppTheme.tabular(
+                          TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: c.income,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _submitting
+              ? null
+              : () {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  Navigator.of(context).pop();
+                },
+          child: Text('Batal', style: TextStyle(color: c.sub)),
+        ),
+        ElevatedButton(
+          onPressed: _submitting ? null : _submit,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.dollarLime,
+            foregroundColor: AppColors.darkBg,
+            elevation: 0,
+          ),
+          child: const Text(
+            'Tambah Tabungan',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
     );
   }
 }

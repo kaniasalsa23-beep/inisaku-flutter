@@ -111,7 +111,8 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
   }
 
   Future<void> _submit() async {
-    FocusScope.of(context).unfocus();
+    if (_saving) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final rawDigits = _amountController.text.replaceAll(RegExp(r'[^0-9]'), '');

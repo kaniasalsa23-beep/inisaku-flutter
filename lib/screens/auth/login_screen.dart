@@ -1,9 +1,11 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/theme_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/wallet_badge.dart';
+import 'account_recovery_screen.dart';
 import 'auth_split_layout.dart';
 import 'register_screen.dart';
 
@@ -15,39 +17,90 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const String _captchaAlphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _captchaController = TextEditingController();
+  final Random _random = Random();
+
   bool _obscurePassword = true;
   bool _submitting = false;
+  late String _captchaCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _captchaCode = _generateCaptcha();
+  }
+
+  String _generateCaptcha() {
+    final chars = List.generate(
+      5,
+      (_) => _captchaAlphabet[_random.nextInt(_captchaAlphabet.length)],
+    );
+    return chars.join();
+  }
+
+  void _refreshCaptcha() {
+    setState(() {
+      _captchaCode = _generateCaptcha();
+      _captchaController.clear();
+    });
+  }
+
+  /// Displays the 5-character CAPTCHA code with spaced grouping like `7K M4 P`.
+  String get _formattedCaptcha {
+    if (_captchaCode.length != 5) return _captchaCode;
+    return '${_captchaCode.substring(0, 2)} ${_captchaCode.substring(2, 4)} ${_captchaCode.substring(4)}';
+  }
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _identifierController.dispose();
     _passwordController.dispose();
+    _captchaController.dispose();
     super.dispose();
   }
 
   Future<void> _handleLogin() async {
-    FocusScope.of(context).unfocus();
+    if (_submitting) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() => _submitting = true);
     final auth = context.read<AuthProvider>();
-    await auth.login(
-      email: _emailController.text,
+    final ok = await auth.login(
+      identifier: _identifierController.text,
       password: _passwordController.text,
     );
-    if (mounted) {
-      setState(() => _submitting = false);
-    }
+    if (!mounted) return;
+    setState(() {
+      _submitting = false;
+      if (!ok) {
+        _captchaCode = _generateCaptcha();
+        _captchaController.clear();
+      }
+    });
   }
 
   void _goToRegister() {
+    FocusManager.instance.primaryFocus?.unfocus();
     context.read<AuthProvider>().clearError();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const RegisterScreen(),
+      ),
+    );
+  }
+
+  void _goToForgotPassword() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    context.read<AuthProvider>().clearError();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const AccountRecoveryScreen(),
       ),
     );
   }
@@ -96,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
-                        vertical: 28,
+                        vertical: 24,
                       ),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 390),
@@ -109,21 +162,22 @@ class _LoginScreenState extends State<LoginScreen> {
                               'Ini Saku',
                               style: TextStyle(
                                 fontSize: 26,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.5,
                                 color: c.text,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Text(
                               'Catat arus kas harian dengan cepat & rapi',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 13,
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w400,
                                 color: c.sub,
                               ),
                             ),
-                            const SizedBox(height: 28),
+                            const SizedBox(height: 24),
                             _buildForm(context, auth, isDesktop: false),
                           ],
                         ),
@@ -154,6 +208,7 @@ class _LoginScreenState extends State<LoginScreen> {
     required bool isDesktop,
   }) {
     final c = context.sakuColors;
+    final inputFill = isDesktop ? (c.isDark ? const Color(0xFF16191D) : c.inner) : c.card;
 
     return Form(
       key: _formKey,
@@ -165,20 +220,21 @@ class _LoginScreenState extends State<LoginScreen> {
               'Masuk ke Ini Saku',
               style: TextStyle(
                 fontSize: 22,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.4,
                 color: c.text,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
-              'Masukkan email dan password akunmu.',
+              'Masuk dengan email atau nomor WhatsApp.',
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w400,
                 color: c.sub,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
           ],
           if (auth.errorMessage != null) ...[
             Container(
@@ -214,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 14),
           ],
           Text(
-            'Email',
+            'Email/Nomor WhatsApp',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -223,26 +279,39 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 6),
           TextFormField(
-            controller: _emailController,
+            controller: _identifierController,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             onChanged: (_) => auth.clearError(),
             decoration: InputDecoration(
-              hintText: 'nama@email.com',
-              prefixIcon: Icon(Icons.mail_outline_rounded, size: 18, color: c.sub),
+              filled: true,
+              fillColor: inputFill,
+              hintText: 'email@inisaku.id atau 0812...',
+              prefixIcon: Icon(
+                Icons.mail_outline_rounded,
+                size: 17,
+                color: c.sub,
+              ),
             ),
             validator: (value) {
               final v = value?.trim() ?? '';
-              if (v.isEmpty) return 'Email wajib diisi.';
-              if (!v.contains('@') || !v.contains('.')) {
-                return 'Format email tidak valid.';
+              if (v.isEmpty) {
+                return 'Email atau nomor WhatsApp wajib diisi.';
+              }
+              if (v.contains('@')) {
+                if (!v.contains('.')) return 'Format email tidak valid.';
+                return null;
+              }
+              final digits = AuthProvider.normalizePhone(v);
+              if (digits.length < 8 || digits.length > 14) {
+                return 'Masukkan email atau nomor WhatsApp yang valid.';
               }
               return null;
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Text(
-            'Password',
+            'Kata Sandi',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -253,35 +322,147 @@ class _LoginScreenState extends State<LoginScreen> {
           TextFormField(
             controller: _passwordController,
             obscureText: _obscurePassword,
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => _handleLogin(),
+            textInputAction: TextInputAction.next,
             onChanged: (_) => auth.clearError(),
             decoration: InputDecoration(
-              hintText: 'Masukkan password',
-              prefixIcon: Icon(Icons.lock_outline_rounded, size: 18, color: c.sub),
+              filled: true,
+              fillColor: inputFill,
+              hintText: 'Masukkan kata sandi',
+              prefixIcon: Icon(
+                Icons.lock_outline_rounded,
+                size: 17,
+                color: c.sub,
+              ),
               suffixIcon: IconButton(
+                tooltip: _obscurePassword
+                    ? 'Tampilkan kata sandi'
+                    : 'Sembunyikan kata sandi',
                 onPressed: () =>
                     setState(() => _obscurePassword = !_obscurePassword),
                 icon: Icon(
                   _obscurePassword
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
-                  size: 18,
+                  size: 17,
                   color: c.sub,
                 ),
               ),
             ),
             validator: (value) {
-              if ((value ?? '').isEmpty) return 'Password wajib diisi.';
+              if ((value ?? '').isEmpty) return 'Kata sandi wajib diisi.';
               if ((value ?? '').length < 6) {
-                return 'Password minimal 6 karakter.';
+                return 'Kata sandi minimal 6 karakter.';
               }
               return null;
             },
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 6),
+          Align(
+            alignment: Alignment.centerRight,
+            child: InkWell(
+              onTap: _goToForgotPassword,
+              borderRadius: BorderRadius.circular(6),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                child: Text(
+                  'Lupa Kata Sandi?',
+                  style: TextStyle(
+                    fontSize: isDesktop ? 12 : 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: c.income,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'CAPTCHA',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: c.text,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: _VisualCaptchaBox(
+                  code: _formattedCaptcha,
+                  height: isDesktop ? 44 : 46,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Tooltip(
+                message: 'Muat ulang CAPTCHA',
+                child: InkWell(
+                  onTap: _refreshCaptcha,
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  child: Container(
+                    width: isDesktop ? 44 : 46,
+                    height: isDesktop ? 44 : 46,
+                    decoration: BoxDecoration(
+                      color: c.card,
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      border: Border.all(color: c.border),
+                    ),
+                    child: Icon(
+                      Icons.refresh_rounded,
+                      size: 18,
+                      color: c.sub,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _captchaController,
+            textCapitalization: TextCapitalization.characters,
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) => _handleLogin(),
+            onChanged: (_) => auth.clearError(),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: inputFill,
+              hintText: 'Masukkan kode CAPTCHA',
+            ),
+            validator: (value) {
+              final cleaned =
+                  (value ?? '').replaceAll(RegExp(r'\s+'), '').toUpperCase();
+              if (cleaned.isEmpty) return 'Kode CAPTCHA wajib diisi.';
+              if (cleaned != _captchaCode) {
+                return 'Kode CAPTCHA tidak sesuai.';
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Icon(
+                Icons.verified_user_outlined,
+                size: 15,
+                color: c.gold,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Dilindungi keamanan ganda & OTP',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: c.sub,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
           SizedBox(
-            height: 48,
+            height: isDesktop ? 46 : 48,
             child: ElevatedButton(
               onPressed: _submitting ? null : _handleLogin,
               style: ElevatedButton.styleFrom(
@@ -312,12 +493,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         SizedBox(width: 8),
-                        Icon(Icons.arrow_forward_rounded, size: 18),
+                        Icon(Icons.arrow_forward_rounded, size: 17),
                       ],
                     ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -325,7 +506,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Text(
                 'Belum punya akun? ',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 12.5,
                   color: c.sub,
                 ),
               ),
@@ -334,7 +515,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Text(
                   'Daftar Sekarang',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: c.income,
                   ),
@@ -345,5 +526,107 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
     );
+  }
+}
+
+class _VisualCaptchaBox extends StatelessWidget {
+  final String code;
+  final double height;
+
+  const _VisualCaptchaBox({
+    required this.code,
+    required this.height,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sakuColors;
+
+    return Semantics(
+      label: 'Kode CAPTCHA: $code',
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: c.inner,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          border: Border.all(color: c.border),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.control - 1),
+          child: CustomPaint(
+            painter: _CaptchaNoisePainter(
+              lineColor: c.border.withValues(alpha: 0.75),
+              accentColor: c.gold.withValues(alpha: 0.14),
+              seed: code.hashCode,
+            ),
+            child: Center(
+              child: Text(
+                code,
+                style: AppTheme.tabular(
+                  TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3.2,
+                    color: c.gold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CaptchaNoisePainter extends CustomPainter {
+  final Color lineColor;
+  final Color accentColor;
+  final int seed;
+
+  const _CaptchaNoisePainter({
+    required this.lineColor,
+    required this.accentColor,
+    required this.seed,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rng = Random(seed);
+    final linePaint = Paint()
+      ..color = lineColor
+      ..strokeWidth = 1.0
+      ..style = PaintingStyle.stroke;
+
+    for (int i = 0; i < 4; i++) {
+      final path = Path()
+        ..moveTo(0, rng.nextDouble() * size.height)
+        ..quadraticBezierTo(
+          size.width * 0.5,
+          rng.nextDouble() * size.height,
+          size.width,
+          rng.nextDouble() * size.height,
+        );
+      canvas.drawPath(path, linePaint);
+    }
+
+    final dotPaint = Paint()..color = accentColor;
+    for (int i = 0; i < 18; i++) {
+      canvas.drawCircle(
+        Offset(
+          rng.nextDouble() * size.width,
+          rng.nextDouble() * size.height,
+        ),
+        1.2 + rng.nextDouble() * 1.4,
+        dotPaint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CaptchaNoisePainter oldDelegate) {
+    return oldDelegate.seed != seed ||
+        oldDelegate.lineColor != lineColor ||
+        oldDelegate.accentColor != accentColor;
   }
 }

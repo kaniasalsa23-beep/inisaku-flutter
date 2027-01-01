@@ -10,11 +10,15 @@ class StorageService {
   static const String defaultUserName = 'Kania Salsabila';
   static const String defaultUserEmail = 'kania@inisaku.id';
   static const String defaultUserPassword = 'password123';
+  static const String defaultUserPhone = '81234565678';
 
   static const String _keyThemeDark = 'inisaku_theme_dark';
   static const String _keyUsers = 'inisaku_users';
   static const String _keyActiveEmail = 'inisaku_active_email';
   static const String _keyCurrencyCache = 'inisaku_currency_cache';
+  static const String _keyPinBiometric = 'inisaku_pin_biometric';
+  static const String _keyOtpWa = 'inisaku_otp_wa';
+  static const String _keyNotifications = 'inisaku_notifications';
 
   static String _txKey(String email) => 'inisaku_tx_${email.toLowerCase()}';
   static String _goalsKey(String email) => 'inisaku_goals_${email.toLowerCase()}';
@@ -35,6 +39,7 @@ class StorageService {
           name: defaultUserName,
           email: defaultUserEmail,
           password: defaultUserPassword,
+          phone: defaultUserPhone,
         ),
       ];
       await prefs.setString(
@@ -46,10 +51,24 @@ class StorageService {
     }
 
     final list = jsonDecode(rawUsers) as List<dynamic>;
-    final hasDefaultUser = list.any((e) {
+    bool updatedUsers = false;
+    final parsedUsers = list.map((e) {
       final user = UserModel.fromJson(e as Map<String, dynamic>);
-      return user.email.toLowerCase() == defaultUserEmail.toLowerCase();
-    });
+      if (user.email.toLowerCase() == defaultUserEmail.toLowerCase() &&
+          user.phone.trim().isEmpty) {
+        updatedUsers = true;
+        return user.copyWith(phone: defaultUserPhone);
+      }
+      return user;
+    }).toList();
+
+    if (updatedUsers) {
+      await saveUsers(parsedUsers);
+    }
+
+    final hasDefaultUser = parsedUsers.any(
+      (user) => user.email.toLowerCase() == defaultUserEmail.toLowerCase(),
+    );
     if (hasDefaultUser) {
       await seedInitialFinanceDataIfMissing(defaultUserEmail);
     }
@@ -85,6 +104,37 @@ class StorageService {
   Future<void> setIsDarkMode(bool isDark) async {
     final prefs = await _prefs;
     await prefs.setBool(_keyThemeDark, isDark);
+  }
+
+  // Profile Preferences
+  Future<bool> getPinBiometricEnabled() async {
+    final prefs = await _prefs;
+    return prefs.getBool(_keyPinBiometric) ?? false;
+  }
+
+  Future<void> setPinBiometricEnabled(bool value) async {
+    final prefs = await _prefs;
+    await prefs.setBool(_keyPinBiometric, value);
+  }
+
+  Future<bool> getOtpWaEnabled() async {
+    final prefs = await _prefs;
+    return prefs.getBool(_keyOtpWa) ?? true;
+  }
+
+  Future<void> setOtpWaEnabled(bool value) async {
+    final prefs = await _prefs;
+    await prefs.setBool(_keyOtpWa, value);
+  }
+
+  Future<bool> getNotificationsEnabled() async {
+    final prefs = await _prefs;
+    return prefs.getBool(_keyNotifications) ?? true;
+  }
+
+  Future<void> setNotificationsEnabled(bool value) async {
+    final prefs = await _prefs;
+    await prefs.setBool(_keyNotifications, value);
   }
 
   // Auth Users

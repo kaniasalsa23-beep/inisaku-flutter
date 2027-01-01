@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/theme_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/safe_dialog.dart';
 import '../../widgets/wallet_badge.dart';
 import 'auth_split_layout.dart';
 
@@ -17,6 +19,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _submitting = false;
@@ -25,25 +28,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
+    _phoneController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   Future<void> _handleRegister() async {
-    FocusScope.of(context).unfocus();
+    if (_submitting) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() => _submitting = true);
     final auth = context.read<AuthProvider>();
+    final navigator = Navigator.of(context);
+    final thisRoute = ModalRoute.of(context);
+    final registeredEmail = _emailController.text.trim().toLowerCase();
+
     final ok = await auth.register(
       name: _nameController.text,
       email: _emailController.text,
+      phone: _phoneController.text,
       password: _passwordController.text,
+      autoSignIn: false,
     );
     if (!mounted) return;
     setState(() => _submitting = false);
-    if (ok && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (ok) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      if (navigator.canPop()) {
+        navigator.pop();
+        // Switch the root (Login -> Dashboard) only after this route is gone.
+        if (thisRoute != null) await waitUntilRouteDismissed(thisRoute);
+      }
+      await auth.activateUserByEmailOrPhone(email: registeredEmail);
     }
   }
 
@@ -277,7 +294,68 @@ class _RegisterScreenState extends State<RegisterScreen> {
               return null;
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
+          Text(
+            'Nomor WhatsApp',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: c.sub,
+            ),
+          ),
+          const SizedBox(height: 6),
+          TextFormField(
+            controller: _phoneController,
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.next,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9+\s-]')),
+            ],
+            onChanged: (_) => auth.clearError(),
+            style: AppTheme.tabular(
+              TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: c.text,
+              ),
+            ),
+            decoration: InputDecoration(
+              hintText: '812 3456 5678',
+              prefixIcon: Padding(
+                padding: const EdgeInsets.only(left: 14, right: 10),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.phone_outlined, size: 17, color: c.sub),
+                    const SizedBox(width: 8),
+                    Text(
+                      '+62',
+                      style: AppTheme.tabular(
+                        TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: c.text,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Container(width: 1, height: 20, color: c.border),
+                  ],
+                ),
+              ),
+              prefixIconConstraints:
+                  const BoxConstraints(minWidth: 0, minHeight: 0),
+            ),
+            validator: (value) {
+              final digits = AuthProvider.normalizePhone(value ?? '');
+              if (digits.isEmpty) return 'Nomor WhatsApp wajib diisi.';
+              if (digits.length < 8 || digits.length > 14) {
+                return 'Masukkan nomor WhatsApp yang valid (8–14 digit).';
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 14),
           Text(
             'Password',
             style: TextStyle(
